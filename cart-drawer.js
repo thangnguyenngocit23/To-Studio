@@ -216,3 +216,82 @@ document.addEventListener("click", function (e) {
         parent.classList.toggle("is-mobile-open");
     }
 });
+(function () {
+    function getCartItemCount() {
+        if (typeof window.getCartCount === 'function') {
+            return Number(window.getCartCount()) || 0;
+        }
+
+        const keys = ['cart', 'toStudioCart', 'cartItems', 'shoppingCart'];
+        for (const key of keys) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) continue;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) {
+                    return parsed.reduce((sum, item) => sum + (Number(item.qty || item.quantity || 1) || 0), 0);
+                }
+                if (parsed && Array.isArray(parsed.items)) {
+                    return parsed.items.reduce((sum, item) => sum + (Number(item.qty || item.quantity || 1) || 0), 0);
+                }
+            } catch (_) {
+                // Bỏ qua nếu key không phải JSON hợp lệ
+            }
+        }
+
+        const domCount = document.querySelector('.cart-count, #cart-count, .cart-btn .count');
+        if (domCount) {
+            const n = parseInt(domCount.textContent.replace(/\D+/g, ''), 10);
+            if (!Number.isNaN(n)) return n;
+        }
+        return 0;
+    }
+
+    function syncMegaCartBadges() {
+        const count = getCartItemCount();
+        const label = `${count} món`;
+        document.querySelectorAll('[data-mega-cart-badge]').forEach((badge) => {
+            badge.textContent = label;
+        });
+    }
+
+    function triggerOpenCartDrawer() {
+        document.querySelectorAll('.nav-item-has-mega').forEach((item) => {
+            item.classList.add('is-dismissed');
+            setTimeout(() => item.classList.remove('is-dismissed'), 250);
+        });
+        document.querySelector('header')?.classList.remove('mobile-nav-open');
+        document.getElementById('mobile-drawer-overlay')?.classList.remove('is-open');
+
+        if (typeof window.renderDrawer === 'function') {
+            window.renderDrawer();
+        }
+        if (typeof window.openDrawer === 'function') {
+            window.openDrawer();
+            return;
+        }
+
+        const headerCartBtn = document.querySelector('.cart-btn:not(.mega-cart-trigger)');
+        if (headerCartBtn) {
+            headerCartBtn.click();
+            return;
+        }
+
+        const overlay = document.getElementById('cart-overlay') || document.querySelector('.cart-drawer, .cart-modal');
+        if (overlay) {
+            overlay.classList.add('open', 'is-open', 'active');
+        }
+    }
+
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.mega-cart-trigger');
+        if (!trigger) return;
+        e.preventDefault();
+        triggerOpenCartDrawer();
+    });
+
+    document.addEventListener('DOMContentLoaded', syncMegaCartBadges);
+    window.addEventListener('storage', syncMegaCartBadges);
+    window.addEventListener('cart:updated', syncMegaCartBadges);
+    setInterval(syncMegaCartBadges, 1000);
+})();

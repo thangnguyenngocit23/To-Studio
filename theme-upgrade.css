@@ -2169,3 +2169,27 @@ label,
         gap: 18px !important;
     }
 }
+
+.mega-footer-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.mega-cart-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mega-cart-trigger .sub-note {
+    font-weight: 400;
+    opacity: 0.75;
+}
