@@ -2856,7 +2856,7 @@
             display: none;
         }
 
-        /* 2. Cấu hình toàn diện cho Mobile & Tablet (<= 860px) */
+        /* 2. Giao diện Mobile & Tablet chuyên nghiệp (<= 860px) */
         @media (max-width: 860px) {
 
             html,
@@ -2892,9 +2892,9 @@
                 cursor: pointer;
                 margin-left: auto;
                 z-index: 120;
+                flex-shrink: 0;
             }
 
-            /* Biến nav thành menu xổ xuống gọn gàng */
             header nav {
                 display: none !important;
                 position: fixed;
@@ -2907,7 +2907,7 @@
                 align-items: stretch !important;
                 justify-content: flex-start !important;
                 gap: 4px !important;
-                padding: 20px 18px 40px !important;
+                padding: 18px 16px 40px !important;
                 overflow-y: auto !important;
                 border-top: 1px solid var(--line);
                 z-index: 110;
@@ -2918,12 +2918,12 @@
             }
 
             header nav>a {
-                padding: 12px 4px !important;
+                padding: 13px 4px !important;
                 font-size: 16px !important;
                 border-bottom: 1px solid var(--line) !important;
             }
 
-           /* Mega menu dạng Accordion chuẩn trên mobile */
+            /* Mega Menu Accordion trên Mobile */
             .nav-item-has-mega {
                 display: flex !important;
                 flex-wrap: wrap !important;
@@ -2933,13 +2933,13 @@
                 width: 100% !important;
             }
 
-            .nav-item-has-mega > a {
+            .nav-item-has-mega>a {
                 flex: 1 !important;
-                padding: 12px 4px !important;
+                padding: 13px 4px !important;
                 font-size: 16px !important;
             }
 
-            .nav-item-has-mega > a::after {
+            .nav-item-has-mega>a::after {
                 display: none !important;
             }
 
@@ -2962,7 +2962,6 @@
                 transform: rotate(180deg) !important;
             }
 
-            /* Trạng thái đóng mặc định trên mobile */
             html body header nav .nav-item-has-mega .mega-dropdown,
             html body header nav .nav-item-has-mega.is-dismissed .mega-dropdown {
                 display: none !important;
@@ -2982,7 +2981,6 @@
                 color: #F4F6FA !important;
             }
 
-            /* Trạng thái MỞ khi bấm vào nút mũi tên trên mobile */
             html body header nav .nav-item-has-mega.is-mobile-open .mega-dropdown,
             html body header nav .nav-item-has-mega.is-mobile-open.is-dismissed .mega-dropdown {
                 display: block !important;
@@ -3014,205 +3012,158 @@
                 padding: 6px 0 !important;
                 border-bottom: none !important;
             }
-        
-            /* Các nút Tài khoản, Dark mode, Giỏ hàng trong menu mobile */
+
             header nav .user-btn,
             header nav .cart-btn {
                 width: 100% !important;
                 justify-content: center !important;
-                margin-top: 8px !important;
+                margin-top: 10px !important;
+                height: 44px !important;
+                min-height: 44px !important;
             }
 
             header nav .ux-theme-switch {
-                margin-top: 10px !important;
+                margin-top: 12px !important;
                 justify-content: flex-start !important;
             }
 
-            /* ── VÁ TRANG SẢN PHẨM (san-pham.html) ── */
-            html body .section .wrap .collection-head {
-                height: auto !important;
-                min-height: unset !important;
-                max-height: none !important;
+            /* ── HERO & THANH LỌC LOOKBOOK ── */
+            .page-hero.hero-lookbook {
+                padding: 40px 16px !important;
+            }
+
+            .page-hero h1 {
+                font-size: 30px !important;
+                line-height: 1.18 !important;
+            }
+
+            .lb-filter-bar {
+                padding: 14px 16px !important;
+            }
+
+            .lb-filter-inner {
                 flex-direction: column !important;
                 align-items: stretch !important;
-                padding: 16px !important;
-                margin-bottom: 28px !important;
                 gap: 12px !important;
             }
 
-            html body .section .wrap .collection-head .tabs {
-                height: auto !important;
-                min-height: unset !important;
+            .lb-filter-tabs {
                 flex-wrap: nowrap !important;
+                justify-content: flex-start !important;
                 overflow-x: auto !important;
                 -webkit-overflow-scrolling: touch;
-                padding-bottom: 4px !important;
+                padding-bottom: 4px;
+                gap: 8px !important;
             }
 
-            html body .section .wrap .collection-head .tabs::-webkit-scrollbar {
+            .lb-filter-tabs::-webkit-scrollbar {
                 display: none;
             }
 
-            html body .section .wrap .collection-head .tab {
+            .lb-tab {
                 flex-shrink: 0 !important;
-                white-space: nowrap !important;
-                padding: 0 14px !important;
-                font-size: 14px !important;
-            }
-
-            html body .section .wrap .collection-head .collection-controls {
-                height: auto !important;
-                min-height: unset !important;
-                flex-direction: column !important;
-                width: 100% !important;
-                gap: 10px !important;
-            }
-
-            html body .section .wrap .collection-head .search-box,
-            html body .section .wrap .collection-head .sort-select {
-                width: 100% !important;
-            }
-
-            /* Lưới 2 cột chuẩn mobile cho sản phẩm */
-            .grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 20px 12px !important;
-            }
-
-            .card-row h3 {
-                font-size: 15px !important;
-            }
-
-            .price {
-                font-size: 14px !important;
-            }
-
-            .add-btn {
-                min-height: 40px !important;
-                font-size: 13.5px !important;
-            }
-
-            /* Modal xem nhanh sản phẩm trên mobile */
-            #product-overlay {
-                padding: 12px !important;
-            }
-
-            #product-modal {
-                grid-template-columns: 1fr !important;
-                max-height: 92vh !important;
-                overflow-y: auto !important;
-            }
-
-            .modal-visual {
-                min-height: 240px !important;
-                max-height: 280px !important;
-            }
-
-            .modal-body {
-                padding: 20px 18px !important;
-                gap: 14px !important;
-            }
-
-            .modal-body h2 {
-                font-size: 24px !important;
-            }
-
-            /* ── VÁ TRANG SĂN VOUCHER (voucher.html) ── */
-            .campaign-banner {
-                padding: 36px 16px !important;
-            }
-
-            .sticky-tabs {
-                top: 64px !important;
-                padding: 10px 16px !important;
-            }
-
-            .sticky-tabs-inner {
-                flex-direction: column !important;
-                align-items: stretch !important;
-                gap: 10px !important;
-            }
-
-            .sticky-tabs .tab-list {
-                flex-wrap: nowrap !important;
-                overflow-x: auto !important;
-                -webkit-overflow-scrolling: touch;
-                padding-bottom: 2px;
-            }
-
-            .sticky-tabs .tab-list::-webkit-scrollbar {
-                display: none;
-            }
-
-            .sticky-tabs .tab-btn {
-                flex-shrink: 0 !important;
-                white-space: nowrap !important;
                 height: 36px !important;
-                min-height: 36px !important;
                 padding: 0 14px !important;
-                font-size: 13px !important;
-            }
-
-            .btn-save-all {
-                width: 100% !important;
-                height: 38px !important;
-                min-height: 38px !important;
-            }
-
-            .voucher-toolbar {
-                flex-direction: column !important;
-                align-items: stretch !important;
-                padding: 12px !important;
-            }
-
-            .v-search-box,
-            .v-controls,
-            .v-select,
-            .v-stats-badge {
-                width: 100% !important;
-                flex: none !important;
-            }
-
-            .v-controls {
-                flex-direction: column !important;
-                align-items: stretch !important;
-            }
-
-            .cards-grid {
-                grid-template-columns: 1fr !important;
-                gap: 12px !important;
-            }
-
-            /* Thẻ voucher tối ưu cho màn hình nhỏ 360px */
-            .ts-ticket-left {
-                width: 88px !important;
-                padding: 10px 6px !important;
-            }
-
-            .ts-ticket-val {
-                font-size: 16px !important;
-            }
-
-            .ts-ticket-right {
-                padding: 10px 12px !important;
-            }
-
-            .ts-ticket-title {
-                font-size: 13.5px !important;
-            }
-
-            .ts-ticket-foot {
-                flex-wrap: wrap !important;
-                gap: 6px !important;
-            }
-
-            .ts-btn-save,
-            .ts-btn-use {
-                padding: 0 9px !important;
                 font-size: 12px !important;
             }
 
-            /* ── VÁ MODAL TÀI KHOẢN & OTP TRÊN MOBILE ── */
+            .lb-filter-right {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 8px !important;
+            }
+
+            .lb-search-input {
+                width: 100% !important;
+                height: 42px !important;
+                font-size: 14px !important;
+            }
+
+            .lb-count {
+                text-align: right;
+                font-size: 11.5px !important;
+            }
+
+            /* ── BỐ CỤC EDITORIAL SPREADS TRÊN MOBILE ── */
+            .lb-section {
+                padding: 36px 16px 56px !important;
+            }
+
+            .spread {
+                grid-template-columns: 1fr !important;
+                gap: 24px !important;
+                padding-bottom: 44px !important;
+                margin-bottom: 44px !important;
+            }
+
+            .spread.is-reversed .spread-visual,
+            .spread.is-reversed .spread-story {
+                order: unset !important;
+            }
+
+            .spread-visual {
+                grid-template-columns: 1fr 0.72fr !important;
+                gap: 12px !important;
+                align-items: end !important;
+            }
+
+            .spread-sub-photo {
+                margin-bottom: 18px !important;
+            }
+
+            .look-tag {
+                top: 10px !important;
+                left: 10px !important;
+                font-size: 10px !important;
+                padding: 4px 8px !important;
+            }
+
+            .spread-story {
+                gap: 14px !important;
+            }
+
+            .spread-story h2 {
+                font-size: 26px !important;
+                line-height: 1.15 !important;
+            }
+
+            .spread-note {
+                font-size: 14.5px !important;
+                line-height: 1.65 !important;
+            }
+
+            .look-item-row {
+                padding: 12px 0 !important;
+                gap: 12px !important;
+            }
+
+            .look-item-info strong {
+                font-size: 18px !important;
+            }
+
+            .look-item-actions {
+                gap: 10px !important;
+                flex-shrink: 0;
+            }
+
+            .look-price {
+                font-size: 14px !important;
+            }
+
+            .look-add-btn {
+                height: 36px !important;
+                padding: 0 12px !important;
+                font-size: 11.5px !important;
+            }
+
+            .buy-set-btn {
+                width: 100% !important;
+                align-self: stretch !important;
+                height: 46px !important;
+                font-size: 13px !important;
+            }
+
+            /* ── MODAL & OTP MOBILE ── */
             #auth-overlay,
             #profile-overlay {
                 padding: 12px !important;
@@ -3222,6 +3173,10 @@
                 width: 36px !important;
                 height: 46px !important;
                 font-size: 18px !important;
+            }
+
+            footer {
+                padding: 48px 16px 32px !important;
             }
         }
     </style>
@@ -3597,6 +3552,13 @@
     <header>
         <div class="wrap">
             <a class="logo" href="index.html">Tơ<span>Studio</span></a>
+            <button type="button" class="mobile-menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
             <nav>
                 <a href="index.html">Bộ sưu tập</a>
 
@@ -5310,13 +5272,23 @@
         document.addEventListener("click", function (e) {
             const toggleBtn = e.target.closest(".mobile-menu-toggle");
             const header = document.querySelector("header");
-            if (!toggleBtn || !header) return;
+            if (toggleBtn && header) {
+                const isOpen = header.classList.toggle("mobile-nav-open");
+                toggleBtn.setAttribute("aria-expanded", String(isOpen));
+                document.body.style.overflow = isOpen ? "hidden" : "";
+                toggleBtn.innerHTML = isOpen
+                    ? `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+                    : `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>`;
+                return;
+            }
 
-            const isOpen = header.classList.toggle("mobile-nav-open");
-            toggleBtn.setAttribute("aria-expanded", String(isOpen));
-            toggleBtn.innerHTML = isOpen
-                ? `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
-                : `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>`;
+            const megaMobileBtn = e.target.closest(".mega-mobile-btn");
+            if (megaMobileBtn) {
+                e.preventDefault();
+                e.stopPropagation();
+                const megaWrapper = megaMobileBtn.closest(".nav-item-has-mega");
+                if (megaWrapper) megaWrapper.classList.toggle("is-mobile-open");
+            }
         });
     </script>
 </body>
