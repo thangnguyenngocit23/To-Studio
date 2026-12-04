@@ -3124,30 +3124,54 @@
         }
     </style>
     <style id="mobile-fixed-header">
-    @media (max-width: 860px) {
-        html,
-        body {
-            overflow-x: clip !important;
+        @media (max-width: 860px) {
+
+            html,
+            body {
+                overflow-x: clip !important;
+            }
+
+            html body header {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+                z-index: 1000 !important;
+                background: color-mix(in srgb, var(--ground) 92%, transparent) !important;
+                backdrop-filter: blur(14px) !important;
+                -webkit-backdrop-filter: blur(14px) !important;
+            }
+
+            /* Bù đúng chiều cao 66px của header trên mobile để không che mất thanh thông báo */
+            html body .announce-bar {
+                margin-top: 66px !important;
+            }
         }
 
-        html body header {
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            width: 100% !important;
-            z-index: 1000 !important;
-            background: color-mix(in srgb, var(--ground) 92%, transparent) !important;
-            backdrop-filter: blur(14px) !important;
-            -webkit-backdrop-filter: blur(14px) !important;
-        }
+        @media (max-width: 860px) {
 
-        /* Bù đúng chiều cao 66px của header trên mobile để không che mất thanh thông báo */
-        html body .announce-bar {
-            margin-top: 66px !important;
+            #mobile-drawer .cart-count,
+            #md-cart-count,
+            #mobile-cart-count,
+            .mobile-cart-badge {
+                min-width: 24px !important;
+                width: auto !important;
+                height: 24px !important;
+                padding: 0 6px !important;
+                border-radius: 0 !important;
+                background: var(--ink) !important;
+                color: var(--ground) !important;
+                font-size: 13px !important;
+                font-weight: 700 !important;
+                line-height: 1 !important;
+                font-variant-numeric: tabular-nums !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
         }
-    }
-</style>
+    </style>
 </head>
 
 <body id="top">
@@ -5271,6 +5295,28 @@
                 link.addEventListener('click', closeMenu);
             });
         })();
+        function syncMobileCartCount() {
+            if (window.innerWidth > 900) return;
+
+            const totalQty = Object.values(typeof cart !== 'undefined' ? cart : (window.cart || {}))
+                .reduce((sum, q) => sum + (Number(q) || 0), 0);
+
+            document.querySelectorAll('#md-cart-count, #mobile-cart-count, #mobile-drawer .cart-count, .mobile-cart-badge')
+                .forEach(el => {
+                    el.textContent = totalQty;
+                });
+        }
+
+        // Gọi ngay trong renderCount() để mọi lần tăng/giảm/đồng bộ đều cập nhật cả #md-cart-count
+        const _origRenderCount = typeof renderCount === 'function' ? renderCount : null;
+        window.renderCount = function () {
+            if (_origRenderCount) _origRenderCount();
+            syncMobileCartCount();
+        };
+
+        document.querySelector('.mobile-menu-toggle')?.addEventListener('click', syncMobileCartCount);
+        document.addEventListener('DOMContentLoaded', syncMobileCartCount);
     </script>
+</body>
 
 </html>

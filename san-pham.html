@@ -3611,7 +3611,32 @@
                 margin-top: 66px !important;
             }
         }
+
+        /* Đồng bộ ô số lượng giỏ hàng trên mobile vuông vức giống web */
+        header .cart-count,
+        header nav .cart-count,
+        #mobile-drawer .cart-count,
+        #mobile-drawer .md-cart-pill,
+        #mobile-drawer #md-cart-count,
+        .mobile-cart-badge {
+            min-width: 24px !important;
+            width: auto !important;
+            height: 24px !important;
+            padding: 0 6px !important;
+            border-radius: 0 !important;
+            background: var(--ink) !important;
+            color: var(--ground) !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            line-height: 1 !important;
+            font-variant-numeric: tabular-nums !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            position: static !important;
+        }
     </style>
+
 </head>
 
 <body>

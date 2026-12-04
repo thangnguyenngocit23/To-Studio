@@ -3972,6 +3972,32 @@
                 margin-top: 66px !important;
             }
         }
+
+        /* Chỉ áp dụng trên giao diện mobile & menu drawer mobile */
+        @media (max-width: 900px) {
+
+            header .cart-count,
+            #mobile-drawer .cart-count,
+            #mobile-drawer .md-cart-pill,
+            #mobile-drawer #md-cart-count,
+            #mobile-cart-count,
+            .mobile-cart-badge {
+                min-width: 24px !important;
+                width: auto !important;
+                height: 24px !important;
+                padding: 0 6px !important;
+                border-radius: 0 !important;
+                background: var(--ink) !important;
+                color: var(--ground) !important;
+                font-size: 13px !important;
+                font-weight: 700 !important;
+                line-height: 1 !important;
+                font-variant-numeric: tabular-nums !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+        }
     </style>
 </head>
 
@@ -6369,7 +6395,45 @@
                 link.addEventListener('click', closeMenu);
             });
         })();
+        function syncMobileCartCount() {
+            if (window.innerWidth > 900) return;
+
+            const currentCart = window.cart || (typeof cart !== 'undefined' ? cart : {});
+            const totalQty = Object.values(currentCart).reduce((sum, q) => sum + (Number(q) || 0), 0);
+
+            document.querySelectorAll('#md-cart-count, #mobile-cart-count, #mobile-drawer .cart-count, .mobile-cart-badge').forEach(el => {
+                el.textContent = totalQty;
+            });
+
+            document.querySelectorAll('#mobile-drawer [data-mega-cart-badge]').forEach(el => {
+                el.textContent = `${totalQty} món`;
+            });
+        }
+
+        // Cập nhật ngay khi bấm mở menu mobile
+        document.querySelector('.mobile-menu-toggle')?.addEventListener('click', syncMobileCartCount);
+
+        // Cập nhật khi giỏ hàng thay đổi trên trang hoặc từ tab khác
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'to_studio_current_user' || (e.key && e.key.startsWith('to_studio_cart_'))) {
+                if (typeof loadUserCart === 'function') loadUserCart();
+                syncMobileCartCount();
+            }
+        });
+
+        if ('BroadcastChannel' in window) {
+            const mobileCartChannel = new BroadcastChannel('to_studio_sync');
+            mobileCartChannel.addEventListener('message', (e) => {
+                if (e.data && (e.data.type === 'cart_updated' || e.data.type === 'user_updated' || e.data.type === 'auth_changed')) {
+                    if (typeof loadUserCart === 'function') loadUserCart();
+                    syncMobileCartCount();
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', syncMobileCartCount);
     </script>
+
 </body>
 
 </html>
