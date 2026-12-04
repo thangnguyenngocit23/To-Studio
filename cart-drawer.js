@@ -284,7 +284,8 @@ document.addEventListener("click", function (e) {
     }
 
     document.addEventListener('click', (e) => {
-        const trigger = e.target.closest('.mega-cart-trigger');
+        const el = e.target instanceof Element ? e.target : e.target?.parentElement;
+        const trigger = el ? el.closest('.mega-cart-trigger') : null;
         if (!trigger) return;
         e.preventDefault();
         triggerOpenCartDrawer();
