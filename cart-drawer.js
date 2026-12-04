@@ -203,3 +203,16 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.remove('is-leaving');
     });
 })();
+document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".mega-mobile-btn");
+    if (!btn) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const parent = btn.closest(".nav-item-has-mega");
+    if (parent) {
+        parent.classList.remove("is-dismissed");
+        parent.classList.toggle("is-mobile-open");
+    }
+});
