@@ -3637,6 +3637,100 @@
             </nav>
         </div>
     </header>
+    <!-- Mobile Drill-down Menu Drawer -->
+    <div id="mobile-drawer-overlay" aria-hidden="true">
+        <aside id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
+            <div class="md-header">
+                <a class="logo" href="index.html">Tơ<span>Studio</span></a>
+                <button type="button" class="md-close" id="md-close-btn" aria-label="Đóng menu">✕</button>
+            </div>
+
+            <div class="md-viewport">
+                <!-- MÀN HÌNH 1: MENU CHÍNH -->
+                <div class="md-panel is-active" id="md-panel-root">
+                    <ul class="md-list">
+                        <li><a href="index.html" class="md-link">Bộ sưu tập</a></li>
+                        <li>
+                            <button type="button" class="md-link md-next" data-target="md-panel-products">
+                                <span>Sản phẩm</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </li>
+                        <li><a href="voucher.html" class="md-link">Săn Voucher</a></li>
+                        <li>
+                            <button type="button" class="md-link" id="md-account-btn">
+                                <span style="display:inline-flex;align-items:center;gap:10px;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                        <circle cx="12" cy="7" r="4" />
+                                    </svg>
+                                    <span id="md-user-label">Đăng nhập / Tài khoản</span>
+                                </span>
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="md-footer">
+                        <div class="md-theme-row">
+                            <span>Giao diện Sáng / Tối</span>
+                            <button type="button" class="md-theme-btn" id="md-theme-toggle">Đổi giao diện</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MÀN HÌNH 2: MEGA MENU SẢN PHẨM (TRƯỢT SANG KHI BẤM SẢN PHẨM >) -->
+                <div class="md-panel" id="md-panel-products">
+                    <button type="button" class="md-back" data-back="md-panel-root">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <span>Sản phẩm</span>
+                    </button>
+
+                    <div class="md-sub-scroll">
+                        <div class="md-group">
+                            <div class="md-group-title">Danh mục thiết kế</div>
+                            <a href="san-pham.html#danh-sach-san-pham" data-mega-cat="all">Tất cả sản phẩm <small>128
+                                    mẫu</small></a>
+                            <a href="san-pham.html?cat=ao#danh-sach-san-pham" data-mega-cat="ao">Áo &amp; Áo dài cách
+                                tân</a>
+                            <a href="san-pham.html?cat=vay#danh-sach-san-pham" data-mega-cat="vay">Váy &amp; Đầm thủ
+                                công</a>
+                            <a href="san-pham.html?cat=quan#danh-sach-san-pham" data-mega-cat="quan">Quần ống suông
+                                &amp; Yếm</a>
+                        </div>
+
+                        <div class="md-group">
+                            <div class="md-group-title">Chất liệu thủ công</div>
+                            <a href="chat-lieu.html#lua-to-tam">Lụa tơ tằm <small>Mềm mượt, thoáng khí</small></a>
+                            <a href="chat-lieu.html#dui">Vải Đũi tự nhiên <small>Mộc mạc, nhẹ tênh</small></a>
+                            <a href="chat-lieu.html#linen">Linen dệt mộc <small>Đứng phom, bền bỉ</small></a>
+                        </div>
+
+                        <div class="md-group">
+                            <div class="md-group-title">Bảng size &amp; Số đo</div>
+                            <a href="bang-size.html#size-guide-section">Bảng size mẫu &amp; Gợi ý size</a>
+                            <a href="bang-size.html#size-recommend-section">Chọn thiết kế theo size của bạn</a>
+                        </div>
+
+                        <div class="md-group">
+                            <div class="md-group-title">Lookbook &amp; Bản phối</div>
+                            <a href="look-book.html?style=all">Tất cả bản phối <small>Kho lưu trữ</small></a>
+                            <a href="look-book.html?style=cong-so">Thanh lịch công sở</a>
+                            <a href="look-book.html?style=dao-pho">Dạo phố thường nhật</a>
+                            <a href="look-book.html?style=giao-mua">Khoác ngoài giao mùa</a>
+                            <a href="look-book.html?style=tiec-nhe">Tiệc nhẹ &amp; Tơ lụa</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
 
     <section class="page-hero hero-chat-lieu">
         <div class="wrap">
@@ -5241,6 +5335,346 @@
                 }
             });
         });
+    </script>
+    <!-- ===== MOBILE PATCH (chat-lieu): dán NGAY TRƯỚC thẻ </body> ===== -->
+    <style id="mobile-drilldown-style">
+        @media (min-width: 861px) {
+
+            .mobile-menu-toggle,
+            .mobile-cart-shortcut,
+            #mobile-drawer-overlay {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 860px) {
+            header {
+                padding: 12px 16px !important;
+            }
+
+            header .wrap {
+                flex-wrap: nowrap !important;
+                gap: 10px !important;
+            }
+
+            header nav {
+                display: none !important;
+                /* Ẩn nav desktop trên mobile */
+            }
+
+            .logo {
+                font-size: 24px !important;
+                margin-right: auto;
+            }
+
+            .mobile-menu-toggle {
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                border: 1.5px solid var(--ink);
+                border-radius: 8px;
+                background: transparent;
+                color: var(--ink);
+                cursor: pointer;
+            }
+
+            /* Overlay nền tối mờ bên phải */
+            #mobile-drawer-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(10, 15, 29, 0.55);
+                backdrop-filter: blur(3px);
+                z-index: 9999;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.28s ease, visibility 0.28s ease;
+            }
+
+            #mobile-drawer-overlay.is-open {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            /* Khung Drawer trượt từ trái sang (chiếm ~86% chiều ngang giống ảnh) */
+            #mobile-drawer {
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: min(370px, 86vw);
+                background: var(--surface, #FFFFFF);
+                color: var(--ink);
+                display: flex;
+                flex-direction: column;
+                transform: translateX(-100%);
+                transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+                box-shadow: 12px 0 36px rgba(0, 0, 0, 0.22);
+            }
+
+            #mobile-drawer-overlay.is-open #mobile-drawer {
+                transform: translateX(0);
+            }
+
+            .md-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 18px;
+                border-bottom: 1px solid var(--line);
+                flex-shrink: 0;
+            }
+
+            .md-close {
+                width: 38px;
+                height: 38px;
+                border: 0;
+                background: transparent;
+                color: var(--ink);
+                font-size: 20px;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* Khung chứa 2 màn hình trượt ngang */
+            .md-viewport {
+                position: relative;
+                flex: 1;
+                overflow: hidden;
+            }
+
+            .md-panel {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                flex-direction: column;
+                background: var(--surface, #FFFFFF);
+                transform: translateX(100%);
+                transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+                overflow-y: auto;
+            }
+
+            #md-panel-root {
+                transform: translateX(0);
+            }
+
+            #md-panel-root.is-pushed {
+                transform: translateX(-28%);
+            }
+
+            .md-panel.is-active {
+                transform: translateX(0);
+            }
+
+            /* Danh sách menu cấp 1 */
+            .md-list {
+                list-style: none;
+                margin: 0;
+                padding: 6px 0;
+            }
+
+            .md-list li {
+                border-bottom: 1px solid var(--line);
+            }
+
+            .md-link {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 16px 20px;
+                border: 0;
+                background: transparent;
+                color: var(--ink);
+                font-family: inherit;
+                font-size: 16px;
+                font-weight: 500;
+                text-decoration: none;
+                text-align: left;
+                cursor: pointer;
+            }
+
+            .md-link:active {
+                background: var(--band);
+            }
+
+            /* Nút quay lại "< Sản phẩm" ở cấp 2 */
+            .md-back {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                padding: 15px 18px;
+                border: 0;
+                border-bottom: 1px solid var(--line);
+                background: var(--band);
+                color: var(--ink);
+                font-family: inherit;
+                font-size: 16px;
+                font-weight: 700;
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+
+            /* Nội dung các nhóm con bên trong Sản phẩm */
+            .md-sub-scroll {
+                padding: 16px 20px 36px;
+                overflow-y: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 22px;
+            }
+
+            .md-group {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .md-group-title {
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #B6831E;
+                margin-bottom: 8px;
+            }
+
+            [data-theme="dark"] .md-group-title {
+                color: var(--accent);
+            }
+
+            .md-group a {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 11px 0;
+                border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+                color: var(--ink);
+                font-size: 15px;
+                font-weight: 500;
+                text-decoration: none;
+            }
+
+            .md-group a:last-child {
+                border-bottom: 0;
+            }
+
+            .md-group a small {
+                font-size: 12px;
+                color: var(--ink-soft);
+                font-weight: 400;
+            }
+
+            /* Footer trong drawer */
+            .md-footer {
+                margin-top: auto;
+                padding: 16px 20px 28px;
+                border-top: 1px solid var(--line);
+            }
+
+            .md-theme-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            .md-theme-btn {
+                padding: 8px 14px;
+                border-radius: 999px;
+                border: 1.5px solid var(--ink);
+                background: transparent;
+                color: var(--ink);
+                font: inherit;
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+        }
+    </style>
+    <script>
+        (function () {
+            const overlay = document.getElementById('mobile-drawer-overlay');
+            const openBtn = document.querySelector('.mobile-menu-toggle');
+            const closeBtn = document.getElementById('md-close-btn');
+            const rootPanel = document.getElementById('md-panel-root');
+            const prodPanel = document.getElementById('md-panel-products');
+
+            if (!overlay || !openBtn) return;
+
+            function openMenu() {
+                // Đồng bộ tên user nếu đã đăng nhập
+                const user = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+                const userLabel = document.getElementById('md-user-label');
+                if (userLabel) userLabel.textContent = user ? `Tài khoản (${user.name})` : 'Đăng nhập / Tài khoản';
+
+                overlay.classList.add('is-open');
+                overlay.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                overlay.classList.remove('is-open');
+                overlay.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                // Reset về màn hình gốc sau khi đóng
+                setTimeout(() => {
+                    prodPanel?.classList.remove('is-active');
+                    rootPanel?.classList.remove('is-pushed');
+                }, 300);
+            }
+
+            openBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openMenu();
+            });
+
+            closeBtn?.addEventListener('click', closeMenu);
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) closeMenu();
+            });
+
+            // Trượt sang cấp 2 ("Sản phẩm >")
+            overlay.querySelectorAll('.md-next').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById(btn.dataset.target);
+                    if (target) {
+                        rootPanel.classList.add('is-pushed');
+                        target.classList.add('is-active');
+                    }
+                });
+            });
+
+            // Trượt quay lại cấp 1 ("< Sản phẩm")
+            overlay.querySelectorAll('.md-back').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const parentPanel = btn.closest('.md-panel');
+                    parentPanel?.classList.remove('is-active');
+                    rootPanel?.classList.remove('is-pushed');
+                });
+            });
+
+            // Bấm nút Tài khoản trong mobile drawer
+            document.getElementById('md-account-btn')?.addEventListener('click', () => {
+                closeMenu();
+                document.getElementById('user-account-btn')?.click();
+            });
+
+            // Bấm nút Đổi giao diện Sáng/Tối trong mobile drawer
+            document.getElementById('md-theme-toggle')?.addEventListener('click', () => {
+                document.getElementById('theme-toggle')?.click();
+            });
+
+            // Đóng drawer khi chọn link danh mục
+            overlay.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        })();
     </script>
 </body>
 
