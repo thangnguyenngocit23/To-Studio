@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin · Tơ Studio</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+    <style>
+        :root {
+            --ground: #EFF1F4;
+            --surface: #FFFFFF;
+            --ink: #14224B;
+            --ink-soft: #4B5775;
+            --line: #C3CBDA;
+            --band: #E1E6F0;
+            --accent: #E3AE3F;
+            --ok: #2D6A4F;
+            --warn: #B45309;
+            --danger: #B91C1C;
+            --display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
+            --body: 'Be Vietnam Pro', system-ui, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --ground: #0F1629;
+            --surface: #161F3B;
+            --ink: #EEF1F8;
+            --ink-soft: #A7B3CE;
+            --line: #283558;
+            --band: #182342;
+            --ok: #52B788;
+            --warn: #F59E0B;
+            --danger: #F87171;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--ground);
+            color: var(--ink);
+            font-family: var(--body);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #D99A1E;
+            outline-offset: 2px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background: #14224B;
+            color: #EEF1F8;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        [data-theme="dark"] .sidebar {
+            background: #0A0F1D;
+            border-right: 1px solid var(--line);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #EEF1F8;
+        }
+
+        .logo {
+            font-family: var(--display);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -.02em;
+        }
+
+        .logo span {
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .admin-pill {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            background: var(--accent);
+            color: #14224B;
+        }
+
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .side-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 0;
+            background: transparent;
+            color: #B9C4DE;
+            font: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            transition: background .15s, color .15s;
+        }
+
+        .side-btn:hover {
+            background: rgba(255, 255, 255, .08);
+            color: #EEF1F8;
+        }
+
+        .side-btn.active {
+            background: var(--accent);
+            color: #14224B;
+            font-weight: 600;
+        }
+
+        .side-footer {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 20px;
+            border-top: 1px solid #2E3F72;
+        }
+
+        .side-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #EEF1F8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 4px;
+        }
+
+        .side-link:hover {
+            color: var(--accent);
+        }
+
+        .reset-btn {
+            border: 1px solid #4A5C94;
+            background: transparent;
+            color: #B9C4DE;
+            font: inherit;
+            font-size: 13px;
+            padding: 8px 12px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .reset-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Main Area */
+        .main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            padding: 18px 32px;
+            background: color-mix(in srgb, var(--ground) 90%, transparent);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar h1 {
+            font-family: var(--display);
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -.02em;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-input {
+            min-height: 42px;
+            width: 240px;
+            padding: 0 14px;
+            border: 1.5px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            font: inherit;
+            font-size: 14px;
+        }
+
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border: 1.5px solid var(--ink);
+            background: transparent;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .theme-btn:hover {
+            background: var(--band);
+        }
+
+        .content {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        .kpi-val {
+            font-family: var(--display);
+            font-size: 30px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Panel & Table */
+        .panel {
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+        }
+
+        .panel-head {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .panel-head h2 {
+            font-family: var(--display);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 0 18px;
+            border: 0;
+            background: var(--ink);
+            color: #F4F6FA;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        [data-theme="dark"] .btn {
+            background: var(--accent);
+            color: #14224B;
+        }
+
+        .btn-sm {
+            min-height: 32px;
+            padding: 0 12px;
+            font-size: 13px;
+            border: 1.5px solid var(--line);
+            background: transparent;
+            color: var(--ink);
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-sm:hover {
+            border-color: var(--ink);
+            background: var(--band);
+        }
+
+        .btn-danger:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 14px;
+            border-bottom: 1px solid var(--band);
+            vertical-align: middle;
+        }
+
+        thead th {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            border-bottom: 1.5px solid var(--line);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .prod-cell {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .prod-thumb {
+            width: 44px;
+            height: 54px;
+            object-fit: cover;
+            border: 1px solid var(--line);
+            flex-shrink: 0;
+            background: var(--band);
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--line);
+        }
+
+        .pill-new {
+            background: var(--accent);
+            color: #14224B;
+            border-color: var(--accent);
+        }
+
+        .status-select {
+            min-height: 34px;
+            padding: 0 10px;
+            border: 1.5px solid var(--line);
+            background: var(--ground);
+            color: var(--ink);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tab {
+            min-height: 36px;
+            padding: 0 14px;
+            border: 1.5px solid var(--line);
+            background: transparent;
+            color: var(--ink);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab[aria-pressed="true"] {
+            background: var(--ink);
+            color: var(--ground);
+            border-color: var(--ink);
+        }
+
+        /* Modal */
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 34, 75, .45);
+            z-index: 200;
+            padding: 24px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            width: min(520px, 100%);
+            background: var(--surface);
+            border: 1.5px solid var(--ink);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin: auto;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-head h2 {
+            font-family: var(--display);
+            font-size: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink-soft);
+        }
+
+        .form-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            padding: 10px 12px;
+            border: 1.5px solid var(--line);
+            background: var(--ground);
+            color: var(--ink);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        /* Toast */
+        #toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #14224B;
+            color: #EEF1F8;
+            border: 1.5px solid var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 24px;
+            pointer-events: none;
+            opacity: 0;
+            transition: transform .25s ease, opacity .25s ease;
+            z-index: 999;
+        }
+
+        [data-theme="dark"] #toast {
+            background: var(--accent);
+            color: #14224B;
+            border-color: #EEF1F8;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 860px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                padding: 16px 20px;
+                gap: 16px;
+            }
+
+            .side-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .side-btn {
+                width: auto;
+            }
+
+            .side-footer {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding-top: 12px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Product Modal -->
+    <div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="form-title">
+        <form class="modal" id="product-form">
+            <div class="modal-head">
+                <h2 id="form-title">Thêm sản phẩm</h2>
+                <button class="btn-sm" type="button" id="modal-close">✕</button>
+            </div>
+            <input type="hidden" id="f-id">
+            <div class="form-grid">
+                <label class="form-field full">Tên sản phẩm
+                    <input type="text" id="f-name" required placeholder="VD: Áo dài lụa Mây">
+                </label>
+                <label class="form-field">Danh mục
+                    <select id="f-cat">
+                        <option value="vay">Váy</option>
+                        <option value="ao">Áo</option>
+                        <option value="quan">Quần</option>
+                    </select>
+                </label>
+                <label class="form-field">Chất liệu
+                    <select id="f-material">
+                        <option value="Lụa tơ tằm">Lụa tơ tằm</option>
+                        <option value="Đũi">Đũi</option>
+                        <option value="Linen">Linen</option>
+                    </select>
+                </label>
+                <label class="form-field">Giá bán (VNĐ)
+                    <input type="number" id="f-price" required min="10000" step="10000" placeholder="1890000">
+                </label>
+                <label class="form-field">Ảnh sản phẩm
+                    <select id="f-img">
+                        <option value="">Minh họa dáng tự động (SVG)</option>
+                        <optgroup label="Váy">F
+                            <option value="images/vay-nghe.jpg">Váy lụa Nghệ</option>
+                            <option value="images/vay-sen.jpg">Váy lụa Sen</option>
+                            <option value="images/chan-vay-dui-tro.jpg">Chân váy đũi Tro</option>
+                            <option value="images/vay-tra.jpg">Váy linen Trà</option>
+                            <option value="images/vay-ha.jpg">Váy lụa Hạ</option>
+                            <option value="images/chan-vay-lua-ngoc.jpg">Chân váy lụa Ngọc</option>
+                            <option value="images/vay-dui-moc.jpg">Váy suông đũi Mộc</option>
+                            <option value="images/chan-vay-linen-cat.jpg">Chân váy linen Cát</option>
+                            <option value="images/vay-yen-lua-tuyet.jpg">Váy yếm lụa Tuyết</option>
+                            <option value="images/vay-dai-linen-cham.jpg">Váy dài linen Chàm</option>
+                        </optgroup>
+                        <optgroup label="Áo">
+                            <option value="images/vest-cham.jpg">Áo vest đũi Chàm</option>
+                            <option value="images/ao-kieu-may.jpg">Áo kiểu linen Mây</option>
+                            <option value="images/somi-reu.jpg">Sơ mi lụa Rêu</option>
+                            <option value="images/somi-lua-ngoc-trai.jpg">Sơ mi lụa Ngọc Trai</option>
+                            <option value="images/ao-khoac-dui-nau.jpg">Áo khoác đũi Nâu</option>
+                            <option value="images/ao-co-tau-linen-bo.jpg">Áo cổ tàu linen Bơ</option>
+                            <option value="images/ao-gile-dui-xam.jpg">Áo gile đũi Xám</option>
+                            <option value="images/ao-tay-phong-lua-khe.jpg">Áo tay phồng lụa Khế</option>
+                            <option value="images/ao-khoac-nhe-linen-than.jpg">Áo khoác nhẹ linen Than</option>
+                            <option value="images/ao-yem-lua-dao.jpg">Áo yếm lụa Đào</option>
+                        </optgroup>
+                        <optgroup label="Quần">
+                            <option value="images/quan-suong.jpg">Quần ống rộng Sương</option>
+                            <option value="images/quan-dat.jpg">Quần tây đũi Đất</option>
+                            <option value="images/quan-culottes-dui-kem.jpg">Quần culottes đũi Kem</option>
+                            <option value="images/quan-suong-lua-mun.jpg">Quần suông lụa Mun</option>
+                            <option value="images/quan-ong-dung-linen-olive.jpg">Quần ống đứng linen Olive</option>
+                            <option value="images/quan-xep-ly-dui-reu.jpg">Quần xếp ly đũi Rêu</option>
+                            <option value="images/quan-lung-linen-gach.jpg">Quần lửng linen Gạch</option>
+                            <option value="images/quan-ong-loe-lua-khoi.jpg">Quần ống loe lụa Khói</option>
+                        </optgroup>
+                    </select>
+                </label>
+                <label class="form-field full">Mô tả ngắn
+                    <textarea id="f-desc" rows="3" placeholder="Mô tả kiểu dáng, độ rũ và gợi ý phối đồ..."></textarea>
+                </label>
+                <label class="form-check full">
+                    <input type="checkbox" id="f-new" checked> Gắn nhãn "Mới"
+                </label>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button class="btn-sm" type="button" id="modal-cancel">Hủy</button>
+                <button class="btn" type="submit">Lưu sản phẩm</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Customer Account Modal -->
+    <div id="cust-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cust-form-title"
+        style="display:none; position:fixed; inset:0; background:rgba(20,34,75,.45); z-index:205; padding:24px; overflow-y:auto; align-items:center; justify-content:center;">
+        <form class="modal" id="customer-form">
+            <div class="modal-head">
+                <h2 id="cust-form-title">Thêm tài khoản khách hàng</h2>
+                <button class="btn-sm" type="button" id="cust-modal-close">✕</button>
+            </div>
+            <input type="hidden" id="c-id">
+            <div class="form-grid">
+                <label class="form-field full">Họ và tên
+                    <input type="text" id="c-name" required placeholder="VD: Nguyễn Minh Anh">
+                </label>
+                <label class="form-field">Email đăng nhập
+                    <input type="email" id="c-email" required placeholder="minhanh@gmail.com">
+                </label>
+                <label class="form-field">Số điện thoại
+                    <input type="tel" id="c-phone" required placeholder="0908 123 456">
+                </label>
+                <label class="form-field">Mật khẩu
+                    <input type="text" id="c-pass" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+                </label>
+                <label class="form-field">Trạng thái tài khoản
+                    <select id="c-status">
+                        <option value="Hoạt động">Hoạt động</option>
+                        <option value="Tạm khóa">Tạm khóa</option>
+                    </select>
+                </label>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button class="btn-sm" type="button" id="cust-modal-cancel">Hủy</button>
+                <button class="btn" type="submit">Lưu tài khoản</button>
+            </div>
+        </form>
+    </div>
+
+    <aside class="sidebar">
+        <a class="brand" href="Web_Test.html">
+            <span class="logo">Tơ<span>Studio</span></span>
+            <span class="admin-pill">Admin</span>
+        </a>
+
+        <nav class="side-nav" aria-label="Quản trị">
+            <button class="side-btn active" data-view="dashboard" type="button">Tổng quan</button>
+            <button class="side-btn" data-view="products" type="button">Sản phẩm</button>
+            <button class="side-btn" data-view="orders" type="button">Đơn hàng</button>
+            <button class="side-btn" data-view="customers" type="button">Tài khoản khách hàng</button>
+        </nav>
+
+        <div class="side-footer">
+            <a class="side-link" href="Web_Test.html">← Xem cửa hàng</a>
+            <button class="reset-btn" id="reset-demo" type="button">Khôi phục dữ liệu mẫu</button>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <h1 id="view-title">Tổng quan</h1>
+            <div class="topbar-actions">
+                <input class="search-input" id="search-input" type="search"
+                    placeholder="Tìm sản phẩm, mã đơn, khách hàng...">
+                <button class="theme-btn" id="theme-toggle" type="button" aria-label="Đổi giao diện sáng tối"></button>
+            </div>
+        </header>
+
+        <main class="content" id="view-root"></main>
+    </div>
+
+    <script>
+        // ── Theme Sync ──
+        const ICON_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+        const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+        const themeBtn = document.getElementById('theme-toggle');
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('to_studio_theme', theme);
+            themeBtn.innerHTML = theme === 'dark' ? ICON_SUN : ICON_MOON;
+        }
+        applyTheme(localStorage.getItem('to_studio_theme') || 'light');
+        themeBtn.addEventListener('click', () => {
+            applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+
+        // ── Toast ──
+        const toastEl = document.getElementById('toast');
+        let toastTimer;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        }
+
+        // ── Shared Data Store (localStorage) ──
+        const DEFAULT_PRODUCTS = [
+            { id: 'vay-nghe', name: 'Váy lụa Nghệ', cat: 'vay', material: 'Lụa tơ tằm', price: '1.890.000đ', priceNum: 1890000, bg: '#E3AE3F', fg: '#14224B', isNew: true, kind: 'dress', img: 'images/vay-nghe.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Dáng váy suông nhẹ qua gối, cổ chữ V thanh lịch, dễ phối cùng sandal hoặc giày lười.' },
+            { id: 'vay-sen', name: 'Váy lụa Sen', cat: 'vay', material: 'Lụa tơ tằm', price: '2.150.000đ', priceNum: 2150000, bg: '#D8A7B1', fg: '#14224B', isNew: true, kind: 'dress', img: 'images/vay-sen.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Váy quấn lụa tơ tằm tông hồng sen dịu nhẹ, thắt eo tinh tế tôn dáng thanh mảnh.' },
+            { id: 'chan-vay-dui-tro', name: 'Chân váy đũi Tro', cat: 'vay', material: 'Đũi', price: '1.290.000đ', priceNum: 1290000, bg: '#A6ACB8', fg: '#14224B', isNew: true, kind: 'skirt', img: 'images/chan-vay-dui-tro.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Chân váy chữ A dáng dài qua gối, cạp cao nhẹ, thoáng mát khi di chuyển.' },
+            { id: 'vest-cham', name: 'Áo vest đũi Chàm', cat: 'ao', material: 'Đũi', price: '2.450.000đ', priceNum: 2450000, bg: '#1D2F6F', fg: '#CBD5E8', isNew: true, kind: 'blazer', img: 'images/vest-cham.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Phom rộng vừa phải, ve áo gọn, phù hợp khoác ngoài đi làm hoặc gặp gỡ cuối tuần.' },
+            { id: 'ao-kieu-may', name: 'Áo kiểu linen Mây', cat: 'ao', material: 'Linen', price: '1.450.000đ', priceNum: 1450000, bg: '#E8E4DC', fg: '#14224B', isNew: true, kind: 'shirt', img: 'images/ao-kieu-may.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Áo linen dáng suông tay lỡ rộng rãi, thoáng mát, mang lại cảm giác nhẹ tênh khi mặc.' },
+            { id: 'quan-suong', name: 'Quần ống rộng Sương', cat: 'quan', material: 'Linen', price: '1.350.000đ', priceNum: 1350000, bg: '#CBD5E8', fg: '#14224B', isNew: false, kind: 'trousers', img: 'images/quan-suong.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Cạp cao tôn dáng, ống suông thoải mái giúp bước đi nhẹ nhàng suốt cả ngày.' },
+            { id: 'quan-dat', name: 'Quần tây đũi Đất', cat: 'quan', material: 'Đũi', price: '1.490.000đ', priceNum: 1490000, bg: '#7A5C48', fg: '#EEF1F8', isNew: false, kind: 'trousers', img: 'images/quan-dat.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Quần ống đứng xếp ly trước bằng vải đũi tự nhiên, dễ kết hợp cùng sơ mi hoặc áo kiểu.' },
+            { id: 'somi-reu', name: 'Sơ mi lụa Rêu', cat: 'ao', material: 'Lụa tơ tằm', price: '1.590.000đ', priceNum: 1590000, bg: '#3F5B4A', fg: '#DCE8DF', isNew: false, kind: 'shirt', img: 'images/somi-reu.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Áo sơ mi tay lỡ rũ mềm, cổ tròn tối giản, mặc riêng hay sơ vin đều gọn gàng.' },
+            // 20 sản phẩm đồng bộ từ thư mục images
+            { id: 'vay-tra', name: 'Váy linen Trà', cat: 'vay', material: 'Linen', price: '1.790.000đ', priceNum: 1790000, bg: '#B69B7D', fg: '#14224B', isNew: true, kind: 'dress', img: 'images/vay-tra.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Đầm linen tông nâu trà ấm áp, chiết eo nhẹ nhàng tạo độ rũ thanh thoát.' },
+            { id: 'vay-ha', name: 'Váy lụa Hạ', cat: 'vay', material: 'Lụa tơ tằm', price: '2.250.000đ', priceNum: 2250000, bg: '#C96E5B', fg: '#F4F6FA', isNew: true, kind: 'dress', img: 'images/vay-ha.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Váy lụa tơ tằm hai dây bản vừa, dáng dài thướt tha phù hợp dạo phố hoặc dự tiệc nhẹ.' },
+            { id: 'chan-vay-lua-ngoc', name: 'Chân váy lụa Ngọc', cat: 'vay', material: 'Lụa tơ tằm', price: '1.550.000đ', priceNum: 1550000, bg: '#8AA899', fg: '#14224B', isNew: true, kind: 'skirt', img: 'images/chan-vay-lua-ngoc.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Chân váy lụa cắt xéo canh vải tạo độ sóng mềm mại tự nhiên theo từng bước chân.' },
+            { id: 'vay-dui-moc', name: 'Váy suông đũi Mộc', cat: 'vay', material: 'Đũi', price: '1.650.000đ', priceNum: 1650000, bg: '#D6CCB8', fg: '#14224B', isNew: true, kind: 'dress', img: 'images/vay-dui-moc.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Phom váy suông rộng thoải mái, cổ thuyền tinh giản, giữ màu mộc tự nhiên của sợi đũi.' },
+            { id: 'chan-vay-linen-cat', name: 'Chân váy linen Cát', cat: 'vay', material: 'Linen', price: '1.390.000đ', priceNum: 1390000, bg: '#DFC9A8', fg: '#14224B', isNew: true, kind: 'skirt', img: 'images/chan-vay-linen-cat.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Chân váy midi xếp ly nhẹ ở eo, túi sườn tiện dụng, dễ phối cùng áo sơ mi hoặc áo kiểu.' },
+            { id: 'vay-yen-lua-tuyet', name: 'Váy yếm lụa Tuyết', cat: 'vay', material: 'Lụa tơ tằm', price: '2.090.000đ', priceNum: 2090000, bg: '#F2EFE9', fg: '#14224B', isNew: true, kind: 'dress', img: 'images/vay-yen-lua-tuyet.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Thiết kế cổ yếm cách tân tôn bờ vai thanh mảnh, chất lụa dày dặn có lớp lót mềm.' },
+            { id: 'vay-dai-linen-cham', name: 'Váy dài linen Chàm', cat: 'vay', material: 'Linen', price: '1.950.000đ', priceNum: 1950000, bg: '#2B4170', fg: '#EEF1F8', isNew: true, kind: 'dress', img: 'images/vay-dai-linen-cham.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Đầm maxi linen nhuộm chàm thủ công, hàng nút bọc vải chạy dọc thân trước.' },
+            { id: 'somi-lua-ngoc-trai', name: 'Sơ mi lụa Ngọc Trai', cat: 'ao', material: 'Lụa tơ tằm', price: '1.690.000đ', priceNum: 1690000, bg: '#EDE7DC', fg: '#14224B', isNew: true, kind: 'shirt', img: 'images/somi-lua-ngoc-trai.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Sơ mi cổ đức truyền thống trên nền lụa tơ tằm ánh ngọc trai sang trọng.' },
+            { id: 'ao-khoac-dui-nau', name: 'Áo khoác đũi Nâu', cat: 'ao', material: 'Đũi', price: '2.290.000đ', priceNum: 2290000, bg: '#6E503B', fg: '#EEF1F8', isNew: true, kind: 'blazer', img: 'images/ao-khoac-dui-nau.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Áo khoác dáng lửng không cổ, đường may viền tỉ mỉ, khoác nhẹ khi giao mùa.' },
+            { id: 'ao-co-tau-linen-bo', name: 'Áo cổ tàu linen Bơ', cat: 'ao', material: 'Linen', price: '1.350.000đ', priceNum: 1350000, bg: '#EAE0B8', fg: '#14224B', isNew: true, kind: 'shirt', img: 'images/ao-co-tau-linen-bo.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Áo cổ tàu cài khuy tết tay thủ công, dáng suông nhẹ mang hơi hướng Á Đông.' },
+            { id: 'ao-gile-dui-xam', name: 'Áo gile đũi Xám', cat: 'ao', material: 'Đũi', price: '1.490.000đ', priceNum: 1490000, bg: '#8C929E', fg: '#14224B', isNew: true, kind: 'blazer', img: 'images/ao-gile-dui-xam.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Áo gile phom gọn gàng, có thể mặc đơn hoặc phối lớp cùng sơ mi lụa bên trong.' },
+            { id: 'ao-tay-phong-lua-khe', name: 'Áo tay phồng lụa Khế', cat: 'ao', material: 'Lụa tơ tằm', price: '1.750.000đ', priceNum: 1750000, bg: '#C6C873', fg: '#14224B', isNew: true, kind: 'shirt', img: 'images/ao-tay-phong-lua-khe.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Áo kiểu tay lỡ bo nhẹ ở cổ tay, sắc xanh vàng dịu mắt tôn làn da.' },
+            { id: 'ao-khoac-nhe-linen-than', name: 'Áo khoác nhẹ linen Than', cat: 'ao', material: 'Linen', price: '2.350.000đ', priceNum: 2350000, bg: '#323846', fg: '#EEF1F8', isNew: true, kind: 'blazer', img: 'images/ao-khoac-nhe-linen-than.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Blazer hai khuy dáng suông hiện đại, chất liệu linen dệt dày đứng phom.' },
+            { id: 'ao-yem-lua-dao', name: 'Áo yếm lụa Đào', cat: 'ao', material: 'Lụa tơ tằm', price: '1.290.000đ', priceNum: 1290000, bg: '#E7B5AC', fg: '#14224B', isNew: true, kind: 'shirt', img: 'images/ao-yem-lua-dao.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Áo yếm lụa buộc dây sau gáy, dễ kết hợp cùng chân váy dài hoặc quần ống rộng.' },
+            { id: 'quan-culottes-dui-kem', name: 'Quần culottes đũi Kem', cat: 'quan', material: 'Đũi', price: '1.390.000đ', priceNum: 1390000, bg: '#EFE9DC', fg: '#14224B', isNew: true, kind: 'trousers', img: 'images/quan-culottes-dui-kem.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Quần lửng ống rộng qua bắp chân, cạp chun sau lưng giúp vận động linh hoạt.' },
+            { id: 'quan-suong-lua-mun', name: 'Quần suông lụa Mun', cat: 'quan', material: 'Lụa tơ tằm', price: '1.850.000đ', priceNum: 1850000, bg: '#1E2433', fg: '#EEF1F8', isNew: true, kind: 'trousers', img: 'images/quan-suong-lua-mun.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Quần lụa tơ tằm đen tuyền rũ mềm, cạp bản to phẳng phiu tạo hiệu ứng kéo dài chân.' },
+            { id: 'quan-ong-dung-linen-olive', name: 'Quần ống đứng linen Olive', cat: 'quan', material: 'Linen', price: '1.450.000đ', priceNum: 1450000, bg: '#5C6649', fg: '#EEF1F8', isNew: true, kind: 'trousers', img: 'images/quan-ong-dung-linen-olive.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Quần dài ống đứng cổ điển, chất vải linen thoáng khí phù hợp mặc công sở hằng ngày.' },
+            { id: 'quan-xep-ly-dui-reu', name: 'Quần xếp ly đũi Rêu', cat: 'quan', material: 'Đũi', price: '1.520.000đ', priceNum: 1520000, bg: '#4E6354', fg: '#EEF1F8', isNew: true, kind: 'trousers', img: 'images/quan-xep-ly-dui-reu.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Thiết kế xếp ly đôi phía trước tạo độ phồng nhẹ ở hông, tôn dáng thanh lịch.' },
+            { id: 'quan-lung-linen-gach', name: 'Quần lửng linen Gạch', cat: 'quan', material: 'Linen', price: '1.250.000đ', priceNum: 1250000, bg: '#A85744', fg: '#EEF1F8', isNew: true, kind: 'trousers', img: 'images/quan-lung-linen-gach.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Quần lửng trên mắt cá chân, gam màu đất nung trầm ấm dễ phối đồ trung tính.' },
+            { id: 'quan-ong-loe-lua-khoi', name: 'Quần ống loe lụa Khói', cat: 'quan', material: 'Lụa tơ tằm', price: '1.790.000đ', priceNum: 1790000, bg: '#7E8594', fg: '#14224B', isNew: true, kind: 'trousers', img: 'images/quan-ong-loe-lua-khoi.jpg', sizes: ['S', 'M', 'L', 'XL'], desc: 'Quần lụa dáng suông hơi loe nhẹ ở gấu, mềm mại và bay bổng khi di chuyển.' }
+        ];
+
+        const DEFAULT_ORDERS = [
+            {
+                id: 'TS-1002',
+                date: '26/11/2026 09:40',
+                customerName: 'Nguyễn Minh Anh',
+                customerPhone: '0908 123 456',
+                customerEmail: 'minhanh@gmail.com',
+                customerAddress: '124 Nguyễn Huệ, Quận 1, TP.HCM',
+                items: [{ id: 'vay-nghe', name: 'Váy lụa Nghệ', size: 'M', qty: 1, priceNum: 1890000 }],
+                total: 1890000,
+                status: 'Chờ xác nhận'
+            },
+            {
+                id: 'TS-1001',
+                date: '25/11/2026 16:15',
+                customerName: 'Trần Thảo Vy',
+                customerPhone: '0912 345 678',
+                customerEmail: 'thaovy@gmail.com',
+                customerAddress: '45 Lê Lợi, TP. Thủ Dầu Một, Bình Dương',
+                items: [
+                    { id: 'vest-cham', name: 'Áo vest đũi Chàm', size: 'L', qty: 1, priceNum: 2450000 },
+                    { id: 'quan-suong', name: 'Quần ống rộng Sương', size: 'L', qty: 1, priceNum: 1350000 }
+                ],
+                total: 3800000,
+                status: 'Hoàn thành'
+            }
+        ];
+
+        const DEFAULT_USERS = [
+            {
+                id: 'MB-101',
+                name: 'Nguyễn Minh Anh',
+                email: 'minhanh@gmail.com',
+                phone: '0908 123 456',
+                pass: '123456',
+                status: 'Hoạt động',
+                createdAt: '20/11/2026 14:20'
+            },
+            {
+                id: 'MB-102',
+                name: 'Trần Thảo Vy',
+                email: 'thaovy@gmail.com',
+                phone: '0912 345 678',
+                pass: '123456',
+                status: 'Hoạt động',
+                createdAt: '22/11/2026 09:15'
+            }
+        ];
+
+        const CAT_LABEL = { vay: 'Váy', ao: 'Áo', quan: 'Quần' };
+        const KIND_BY_CAT = { vay: 'dress', ao: 'shirt', quan: 'trousers' };
+        const BG_BY_MAT = { 'Lụa tơ tằm': '#E3AE3F', 'Đũi': '#1D2F6F', 'Linen': '#CBD5E8' };
+        const ORDER_STATUSES = ['Chờ xác nhận', 'Đang giao', 'Hoàn thành', 'Đã hủy'];
+
+        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('to_studio_sync') : null;
+        if (syncChannel) {
+            syncChannel.onmessage = (e) => {
+                if (e.data && e.data.type === 'products_updated') {
+                    products = loadProducts();
+                    render();
+                }
+            };
+        }
+        function saveProducts(list) {
+            localStorage.setItem('to_studio_products', JSON.stringify(list));
+            if (syncChannel) {
+                syncChannel.postMessage({ type: 'products_updated', count: list.length });
+            }
+        }
+
+        function loadProducts() {
+            const raw = localStorage.getItem('to_studio_products');
+            if (!raw) {
+                saveProducts(DEFAULT_PRODUCTS);
+                return [...DEFAULT_PRODUCTS];
+            }
+            const parsed = JSON.parse(raw);
+            const defaultMap = new Map(DEFAULT_PRODUCTS.map(p => [p.id, p]));
+            let changed = false;
+
+            const synced = parsed.map(item => {
+                const def = defaultMap.get(item.id);
+                if (def && !item.img && def.img) {
+                    changed = true;
+                    return { ...item, img: def.img };
+                }
+                return item;
+            });
+
+            const existingIds = new Set(synced.map(p => p.id));
+            const missing = DEFAULT_PRODUCTS.filter(p => !existingIds.has(p.id));
+            if (missing.length > 0) {
+                synced.unshift(...missing);
+                changed = true;
+            }
+
+            if (changed) {
+                saveProducts(synced);
+            }
+            return synced;
+        }
+        function loadOrders() {
+            const raw = localStorage.getItem('to_studio_orders');
+            if (!raw) {
+                localStorage.setItem('to_studio_orders', JSON.stringify(DEFAULT_ORDERS));
+                return [...DEFAULT_ORDERS];
+            }
+            return JSON.parse(raw);
+        }
+        function saveOrders(list) {
+            localStorage.setItem('to_studio_orders', JSON.stringify(list));
+        }
+
+        function loadUsers() {
+            const raw = localStorage.getItem('to_studio_users');
+            if (!raw) {
+                localStorage.setItem('to_studio_users', JSON.stringify(DEFAULT_USERS));
+                return [...DEFAULT_USERS];
+            }
+            return JSON.parse(raw).map((u, idx) => ({
+                id: u.id || ('MB-' + (101 + idx)),
+                status: u.status || 'Hoạt động',
+                createdAt: u.createdAt || '—',
+                ...u
+            }));
+        }
+        function saveUsers(list) {
+            localStorage.setItem('to_studio_users', JSON.stringify(list));
+        }
+
+        let products = loadProducts();
+        let orders = loadOrders();
+        let users = loadUsers();
+        let currentView = 'dashboard';
+        let orderFilter = 'Tất cả';
+        let customerFilter = 'Tất cả';
+        let searchQuery = '';
+
+        window.addEventListener('storage', e => {
+            if (e.key === 'to_studio_users') {
+                users = loadUsers();
+                render();
+            } else if (e.key === 'to_studio_orders') {
+                orders = loadOrders();
+                render();
+            } else if (e.key === 'to_studio_products') {
+                products = loadProducts();
+                render();
+            }
+        });
+
+        const viewRoot = document.getElementById('view-root');
+        const viewTitle = document.getElementById('view-title');
+
+        function formatVND(num) {
+            return Number(num || 0).toLocaleString('vi-VN') + 'đ';
+        }
+
+        function render() {
+            products = loadProducts();
+            users = loadUsers();
+            orders = loadOrders();
+            const q = searchQuery.trim().toLowerCase();
+            if (currentView === 'dashboard') {
+                viewTitle.textContent = 'Tổng quan';
+                renderDashboard(q);
+            } else if (currentView === 'products') {
+                viewTitle.textContent = 'Quản lý sản phẩm';
+                renderProductsView(q);
+            } else if (currentView === 'orders') {
+                viewTitle.textContent = 'Quản lý đơn hàng';
+                renderOrdersView(q);
+            } else {
+                viewTitle.textContent = 'Tài khoản khách hàng';
+                renderCustomersView(q);
+            }
+        }
+
+        function matchOrderQuery(o, q) {
+            if (!q) return true;
+            return o.id.toLowerCase().includes(q)
+                || (o.customerName || '').toLowerCase().includes(q)
+                || (o.customerPhone || '').toLowerCase().includes(q)
+                || (o.customerEmail || '').toLowerCase().includes(q)
+                || (o.customerAddress || '').toLowerCase().includes(q)
+                || o.items.some(i => i.name.toLowerCase().includes(q));
+        }
+
+        function renderCustomerCell(o) {
+            const name = o.customerName || 'Khách lẻ';
+            const phone = o.customerPhone || '—';
+            const email = o.customerEmail || '—';
+            const address = o.customerAddress || '—';
+            return `<strong>${name}</strong><div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">${phone} · ${email}</div><div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">${address}</div>`;
+        }
+
+        function renderDashboard(q) {
+            const validOrders = orders.filter(o => o.status !== 'Đã hủy');
+            const revenue = validOrders.reduce((s, o) => s + o.total, 0);
+            const pendingCount = orders.filter(o => o.status === 'Chờ xác nhận').length;
+            const recentOrders = orders.filter(o => matchOrderQuery(o, q)).slice(0, 5);
+
+            viewRoot.innerHTML = `
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Doanh thu</span>
+                        <strong class="kpi-val">${formatVND(revenue)}</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Tổng đơn hàng</span>
+                        <strong class="kpi-val">${orders.length}</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Đơn chờ xác nhận</span>
+                        <strong class="kpi-val">${pendingCount}</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Sản phẩm đang bán</span>
+                        <strong class="kpi-val">${products.length}</strong>
+                    </div>
+                    <div class="kpi-card" style="cursor:pointer" onclick="switchView('customers')" title="Nhấp để xem danh sách tài khoản khách hàng">
+                        <span class="kpi-label">Tài khoản thành viên</span>
+                        <strong class="kpi-val">${users.length}</strong>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Đơn hàng gần đây</h2>
+                        <button class="btn-sm" type="button" onclick="switchView('orders')">Xem tất cả →</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th>Khách hàng</th>
+                                    <th>Sản phẩm</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${recentOrders.length ? recentOrders.map(o => `
+                                    <tr>
+                                        <td><strong>${o.id}</strong><div style="font-size:12px; color:var(--ink-soft)">${o.date}</div></td>
+                                        <td>${renderCustomerCell(o)}</td>
+                                        <td>${o.items.map(i => `${i.name} (${i.size}) ×${i.qty}`).join(', ')}</td>
+                                        <td><strong>${formatVND(o.total)}</strong></td>
+                                        <td><span class="pill">${o.status}</span></td>
+                                    </tr>
+                                `).join('') : '<tr><td colspan="5">Chưa có đơn hàng nào.</td></tr>'}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderProductsView(q) {
+            const list = products.filter(p => !q || p.name.toLowerCase().includes(q) || p.material.toLowerCase().includes(q));
+            viewRoot.innerHTML = `
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Danh sách sản phẩm (${list.length})</h2>
+                        <button class="btn" id="add-prod-btn" type="button">+ Thêm sản phẩm</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th>Danh mục</th>
+                                    <th>Chất liệu</th>
+                                    <th>Giá bán</th>
+                                    <th>Nhãn</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${list.length ? list.map(p => `
+                                    <tr>
+                                        <td>
+                                            <div class="prod-cell">
+                                                ${p.img ? `<img class="prod-thumb" src="${p.img}" alt="${p.name}">` : `<div class="prod-thumb" style="background:${p.bg || '#CBD5E8'}; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:${p.fg || '#14224B'};">${CAT_LABEL[p.cat] || 'SP'}</div>`}
+                                                <div>
+                                                    <strong>${p.name}</strong>
+                                                    <div style="font-size:12px; color:var(--ink-soft)">${p.id}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>${CAT_LABEL[p.cat] || p.cat}</td>
+                                        <td>${p.material}</td>
+                                        <td><strong>${p.price}</strong></td>
+                                        <td>
+                                            <button class="pill ${p.isNew ? 'pill-new' : ''}" data-toggle-new="${p.id}" type="button" style="cursor:pointer">
+                                                ${p.isNew ? 'Mới' : 'Thường'}
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <div style="display:flex; gap:8px;">
+                                                <button class="btn-sm" data-edit-prod="${p.id}" type="button">Sửa</button>
+                                                <button class="btn-sm btn-danger" data-del-prod="${p.id}" type="button">Xóa</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                `).join('') : '<tr><td colspan="6">Không tìm thấy sản phẩm phù hợp.</td></tr>'}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderOrdersView(q) {
+            const list = orders.filter(o => {
+                const matchStatus = orderFilter === 'Tất cả' || o.status === orderFilter;
+                return matchStatus && matchOrderQuery(o, q);
+            });
+
+            viewRoot.innerHTML = `
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Đơn hàng (${list.length})</h2>
+                        <div class="tabs">
+                            ${['Tất cả', ...ORDER_STATUSES].map(st => `
+                                <button class="tab" type="button" data-order-filter="${st}" aria-pressed="${st === orderFilter}">${st}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th>Người mua</th>
+                                    <th>Chi tiết sản phẩm</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${list.length ? list.map(o => `
+                                    <tr>
+                                        <td><strong>${o.id}</strong><div style="font-size:12px; color:var(--ink-soft)">${o.date}</div></td>
+                                        <td>${renderCustomerCell(o)}</td>
+                                        <td>${o.items.map(i => `${i.name} · Size ${i.size} ×${i.qty}`).join('<br>')}</td>
+                                        <td><strong>${formatVND(o.total)}</strong></td>
+                                        <td>
+                                            <select class="status-select" data-order-status="${o.id}">
+                                                ${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <button class="btn-sm btn-danger" data-del-order="${o.id}" type="button">Xóa</button>
+                                        </td>
+                                    </tr>
+                                `).join('') : '<tr><td colspan="6">Không có đơn hàng nào.</td></tr>'}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            `;
+        }
+
+        function getCustomerStats(u) {
+            const matchedOrders = orders.filter(o =>
+                o.status !== 'Đã hủy' && (
+                    (u.email && o.customerEmail && o.customerEmail.toLowerCase() === u.email.toLowerCase()) ||
+                    (u.phone && o.customerPhone && o.customerPhone.replace(/\s+/g, '') === u.phone.replace(/\s+/g, ''))
+                )
+            );
+            const totalSpent = matchedOrders.reduce((sum, o) => sum + (o.total || 0), 0);
+            return { orderCount: matchedOrders.length, totalSpent };
+        }
+
+        function renderCustomersView(q) {
+            const list = users.filter(u => {
+                const st = u.status || 'Hoạt động';
+                const matchStatus = customerFilter === 'Tất cả' || st === customerFilter;
+                const matchQuery = !q
+                    || (u.id || '').toLowerCase().includes(q)
+                    || (u.name || '').toLowerCase().includes(q)
+                    || (u.email || '').toLowerCase().includes(q)
+                    || (u.phone || '').toLowerCase().includes(q);
+                return matchStatus && matchQuery;
+            });
+
+            viewRoot.innerHTML = `
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Danh sách tài khoản khách hàng (${list.length})</h2>
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+                            <div class="tabs">
+                                ${['Tất cả', 'Hoạt động', 'Tạm khóa'].map(st => `
+                                    <button class="tab" type="button" data-cust-filter="${st}" aria-pressed="${st === customerFilter}">${st}</button>
+                                `).join('')}
+                            </div>
+                            <button class="btn" id="add-cust-btn" type="button">+ Thêm tài khoản</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã TV</th>
+                                    <th>Khách hàng</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Ngày đăng ký</th>
+                                    <th>Đơn hàng / Chi tiêu</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${list.length ? list.map(u => {
+                const stats = getCustomerStats(u);
+                const st = u.status || 'Hoạt động';
+                const isActive = st === 'Hoạt động';
+                return `
+                                    <tr>
+                                        <td><strong>${u.id}</strong></td>
+                                        <td>
+                                            <strong>${u.name}</strong>
+                                            <div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">${u.email || '—'}</div>
+                                        </td>
+                                        <td>${u.phone || '—'}</td>
+                                        <td style="font-size:13px; color:var(--ink-soft);">${u.createdAt || '—'}</td>
+                                        <td>
+                                            <strong>${stats.orderCount} đơn</strong>
+                                            <div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">${formatVND(stats.totalSpent)}</div>
+                                        </td>
+                                        <td>
+                                            <button class="pill ${isActive ? 'pill-new' : ''}" data-toggle-cust-status="${u.id}" type="button" style="cursor:pointer" title="Nhấp để đổi trạng thái">
+                                                ${st}
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <div style="display:flex; gap:8px;">
+                                                <button class="btn-sm" data-edit-cust="${u.id}" type="button">Sửa</button>
+                                                <button class="btn-sm btn-danger" data-del-cust="${u.id}" type="button">Xóa</button>
+                                            </div>
+                                        </td>
+                                    </tr>`;
+            }).join('') : '<tr><td colspan="7">Chưa có tài khoản khách hàng phù hợp.</td></tr>'}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            `;
+        }
+
+        // ── Navigation & Events ──
+        function switchView(view) {
+            currentView = view;
+            document.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+            render();
+        }
+
+        document.querySelectorAll('.side-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchView(btn.dataset.view));
+        });
+
+        document.getElementById('search-input').addEventListener('input', e => {
+            searchQuery = e.target.value;
+            render();
+        });
+
+        document.getElementById('reset-demo').addEventListener('click', () => {
+            products = [...DEFAULT_PRODUCTS];
+            orders = [...DEFAULT_ORDERS];
+            users = [...DEFAULT_USERS];
+            saveProducts(products);
+            saveOrders(orders);
+            saveUsers(users);
+            render();
+            showToast('✓ Đã khôi phục dữ liệu mẫu');
+        });
+
+        // ── Product Form Modal ──
+        const modalOverlay = document.getElementById('modal-overlay');
+        const productForm = document.getElementById('product-form');
+
+        function openProductForm(prod = null) {
+            document.getElementById('form-title').textContent = prod ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm mới';
+            document.getElementById('f-id').value = prod ? prod.id : '';
+            document.getElementById('f-name').value = prod ? prod.name : '';
+            document.getElementById('f-cat').value = prod ? prod.cat : 'vay';
+            document.getElementById('f-material').value = prod ? prod.material : 'Lụa tơ tằm';
+            document.getElementById('f-price').value = prod ? prod.priceNum : '';
+            document.getElementById('f-img').value = prod ? (prod.img || '') : '';
+            document.getElementById('f-desc').value = prod ? (prod.desc || '') : '';
+            document.getElementById('f-new').checked = prod ? Boolean(prod.isNew) : true;
+            modalOverlay.classList.add('open');
+        }
+
+        function closeProductForm() {
+            modalOverlay.classList.remove('open');
+        }
+
+        document.getElementById('modal-close').addEventListener('click', closeProductForm);
+        document.getElementById('modal-cancel').addEventListener('click', closeProductForm);
+        modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeProductForm(); });
+
+        productForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const existingId = document.getElementById('f-id').value;
+            const name = document.getElementById('f-name').value.trim();
+            const cat = document.getElementById('f-cat').value;
+            const material = document.getElementById('f-material').value;
+            const priceNum = parseInt(document.getElementById('f-price').value, 10) || 0;
+            const img = document.getElementById('f-img').value;
+            const desc = document.getElementById('f-desc').value.trim() || 'Thiết kế tối giản, dễ phối đồ hằng ngày.';
+            const isNew = document.getElementById('f-new').checked;
+
+            const itemData = {
+                id: existingId || ('sp-' + Date.now().toString(36)),
+                name,
+                cat,
+                material,
+                price: formatVND(priceNum),
+                priceNum,
+                bg: BG_BY_MAT[material] || '#CBD5E8',
+                fg: material === 'Đũi' ? '#CBD5E8' : '#14224B',
+                isNew,
+                kind: KIND_BY_CAT[cat] || 'dress',
+                img,
+                sizes: ['S', 'M', 'L', 'XL'],
+                desc
+            };
+
+            if (existingId) {
+                const idx = products.findIndex(p => p.id === existingId);
+                if (idx !== -1) products[idx] = { ...products[idx], ...itemData };
+            } else {
+                products.unshift(itemData);
+            }
+
+            saveProducts(products);
+            closeProductForm();
+            render();
+        });
+
+        // ── Customer Form Modal ──
+        const custModalOverlay = document.getElementById('cust-modal-overlay');
+        const customerForm = document.getElementById('customer-form');
+
+        function openCustomerForm(cust = null) {
+            document.getElementById('cust-form-title').textContent = cust ? 'Chỉnh sửa tài khoản khách hàng' : 'Thêm tài khoản khách hàng';
+            document.getElementById('c-id').value = cust ? cust.id : '';
+            document.getElementById('c-name').value = cust ? cust.name : '';
+            document.getElementById('c-email').value = cust ? (cust.email || '') : '';
+            document.getElementById('c-phone').value = cust ? (cust.phone || '') : '';
+            document.getElementById('c-pass').value = cust ? (cust.pass || '123456') : '';
+            document.getElementById('c-status').value = cust ? (cust.status || 'Hoạt động') : 'Hoạt động';
+            custModalOverlay.style.display = 'flex';
+        }
+
+        function closeCustomerForm() {
+            custModalOverlay.style.display = 'none';
+        }
+
+        document.getElementById('cust-modal-close').addEventListener('click', closeCustomerForm);
+        document.getElementById('cust-modal-cancel').addEventListener('click', closeCustomerForm);
+        custModalOverlay.addEventListener('click', e => { if (e.target === custModalOverlay) closeCustomerForm(); });
+
+        customerForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const existingId = document.getElementById('c-id').value;
+            const name = document.getElementById('c-name').value.trim();
+            const email = document.getElementById('c-email').value.trim();
+            const phone = document.getElementById('c-phone').value.trim();
+            const pass = document.getElementById('c-pass').value;
+            const status = document.getElementById('c-status').value;
+
+            if (existingId) {
+                const idx = users.findIndex(u => u.id === existingId);
+                if (idx !== -1) {
+                    users[idx] = { ...users[idx], name, email, phone, pass, status };
+                }
+                showToast(`✓ Đã cập nhật tài khoản ${name}`);
+            } else {
+                if (users.some(u => u.email && u.email.toLowerCase() === email.toLowerCase())) {
+                    showToast('Email này đã tồn tại trên hệ thống!');
+                    return;
+                }
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                const createdAt = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+                users.unshift({
+                    id: 'MB-' + (101 + users.length),
+                    name,
+                    email,
+                    phone,
+                    pass,
+                    status,
+                    createdAt
+                });
+                showToast(`✓ Đã tạo tài khoản thành viên cho ${name}`);
+            }
+
+            saveUsers(users);
+            closeCustomerForm();
+            render();
+        });
+
+        // ── Delegated Actions in View Root ──
+        viewRoot.addEventListener('click', e => {
+            if (e.target.closest('#add-prod-btn')) {
+                openProductForm();
+                return;
+            }
+            const editBtn = e.target.closest('[data-edit-prod]');
+            if (editBtn) {
+                const p = products.find(x => x.id === editBtn.dataset.editProd);
+                if (p) openProductForm(p);
+                return;
+            }
+            const delBtn = e.target.closest('[data-del-prod]');
+            if (delBtn) {
+                products = products.filter(x => x.id !== delBtn.dataset.delProd);
+                saveProducts(products);
+                render();
+                showToast('✓ Đã xóa sản phẩm');
+                return;
+            }
+            const toggleNewBtn = e.target.closest('[data-toggle-new]');
+            if (toggleNewBtn) {
+                const p = products.find(x => x.id === toggleNewBtn.dataset.toggleNew);
+                if (p) {
+                    p.isNew = !p.isNew;
+                    saveProducts(products);
+                    render();
+                }
+                return;
+            }
+            const filterBtn = e.target.closest('[data-order-filter]');
+            if (filterBtn) {
+                orderFilter = filterBtn.dataset.orderFilter;
+                render();
+                return;
+            }
+            const delOrderBtn = e.target.closest('[data-del-order]');
+            if (delOrderBtn) {
+                orders = orders.filter(o => o.id !== delOrderBtn.dataset.delOrder);
+                saveOrders(orders);
+                render();
+                showToast('✓ Đã xóa đơn hàng');
+                return;
+            }
+            if (e.target.closest('#add-cust-btn')) {
+                openCustomerForm();
+                return;
+            }
+            const custFilterBtn = e.target.closest('[data-cust-filter]');
+            if (custFilterBtn) {
+                customerFilter = custFilterBtn.dataset.custFilter;
+                render();
+                return;
+            }
+            const editCustBtn = e.target.closest('[data-edit-cust]');
+            if (editCustBtn) {
+                const u = users.find(x => x.id === editCustBtn.dataset.editCust);
+                if (u) openCustomerForm(u);
+                return;
+            }
+            const toggleCustStatusBtn = e.target.closest('[data-toggle-cust-status]');
+            if (toggleCustStatusBtn) {
+                const u = users.find(x => x.id === toggleCustStatusBtn.dataset.toggleCustStatus);
+                if (u) {
+                    u.status = (u.status || 'Hoạt động') === 'Hoạt động' ? 'Tạm khóa' : 'Hoạt động';
+                    saveUsers(users);
+                    render();
+                    showToast(`✓ Tài khoản ${u.name}: ${u.status}`);
+                }
+                return;
+            }
+            const delCustBtn = e.target.closest('[data-del-cust]');
+            if (delCustBtn) {
+                const u = users.find(x => x.id === delCustBtn.dataset.delCust);
+                users = users.filter(x => x.id !== delCustBtn.dataset.delCust);
+                saveUsers(users);
+                render();
+                showToast(`✓ Đã xóa tài khoản ${u ? u.name : ''}`);
+            }
+        });
+
+        viewRoot.addEventListener('change', e => {
+            const statusSel = e.target.closest('[data-order-status]');
+            if (statusSel) {
+                const o = orders.find(x => x.id === statusSel.dataset.orderStatus);
+                if (o) {
+                    o.status = statusSel.value;
+                    saveOrders(orders);
+                    showToast(`✓ Đơn ${o.id}: ${o.status}`);
+                }
+            }
+        });
+
+        render();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1670 @@
+/* ==========================================================================
+   TƠ STUDIO — HIGH-FASHION EDITORIAL & RUNWAY LOOKBOOK DESIGN
+   ========================================================================== */
+
+/* 1. Tải đầy đủ font + weight (300 -> 800) để không bị trình duyệt ép béo chữ */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+    --ground: #FAF9F6;
+    --ink: #121829;
+    --ink-soft: #646B7C;
+    --line: rgba(18, 24, 41, 0.12);
+    --band: #F1EFEA;
+    --accent: #B8893A;
+    --surface: #FFFFFF;
+
+    /* Đồng bộ toàn bộ biến font cũ (--display, --body) về chuẩn mới */
+    --editorial: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --display: var(--editorial);
+    --body: var(--sans);
+}
+
+[data-theme="dark"] {
+    --ground: #0B0E17;
+    --ink: #F4F2EC;
+    --ink-soft: #969EB0;
+    --line: rgba(244, 242, 236, 0.12);
+    --band: #121726;
+    --accent: #D6A854;
+    --surface: #111624;
+}
+
+/* ── 1. Nền tảng chữ & Nhịp điệu biên tập đồng nhất toàn site ── */
+html,
+body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans) !important;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* ── CHỐNG GIẬT & ĐỒNG BỘ CHUYỂN TRANG (Dán ngay sau khối html, body ở dòng 42) ── */
+html {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+}
+
+body {
+    animation: pageFadeSmooth 0.22s ease-out;
+}
+
+@keyframes pageFadeSmooth {
+    from {
+        opacity: 0.92;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+header {
+    min-height: 77px !important;
+    padding: 20px 40px !important;
+}
+
+header .logo {
+    font-family: var(--editorial) !important;
+    font-size: 32px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+}
+
+header nav a {
+    font-family: var(--sans) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+
+/* Gom TẤT CẢ tiêu đề trên mọi trang và mọi popup về chung font Cormorant Garamond */
+h1,
+h2,
+h3,
+.display,
+.logo,
+.hero h1,
+.hero-caption strong,
+.usp-item strong,
+.collection-head h2,
+.materials-intro h2,
+.material h3,
+.size-text h2,
+tbody th,
+.card-row h3,
+.drawer-head h2,
+.drawer-total span:last-child,
+.cart-item-name,
+.modal-body h2,
+.auth-title,
+.u026-t,
+.u067-t h3,
+.acc-head h3,
+.acc-side-avatar,
+.acc-big-avatar {
+    font-family: var(--editorial) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em !important;
+}
+
+/* Giữ phần chữ nhỏ "STUDIO" cạnh logo dùng font sans-serif thanh mảnh */
+.logo span {
+    font-family: var(--sans) !important;
+}
+
+/* Ép toàn bộ nút bấm, ô nhập liệu, tab, dropdown dùng chung Be Vietnam Pro */
+button,
+input,
+select,
+textarea,
+label,
+.btn,
+.tab,
+.cart-btn,
+.add-btn,
+.size-btn,
+.auth-tab,
+.auth-submit,
+.auth-guest-btn,
+.u402-b,
+.u067-b,
+.acc-save-btn,
+.acc-choose-img-btn {
+    font-family: var(--sans) !important;
+}
+
+/* Căn chỉnh số thẳng hàng (giá tiền, giỏ hàng, OTP, đếm ngược, bảng size) */
+.price,
+.cart-count,
+.qty-num,
+.u026-c,
+.u067-time,
+table {
+    font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+    font-family: var(--sans) !important;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+/* ── 2. Top Bar & Header kiểu Nhà mốt (Maison Header) ── */
+.announce-bar {
+    background: #121829;
+    color: #EAE7DF;
+    font-size: 11.5px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+}
+
+.announce-bar strong {
+    color: #E2B86B;
+    font-weight: 500;
+}
+
+header {
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ground) 92%, transparent);
+    transition: padding 0.35s ease, background-color 0.35s ease;
+}
+
+header.scrolled {
+    padding: 14px 40px;
+    box-shadow: none;
+    border-bottom-color: var(--line);
+}
+
+.logo {
+    font-family: var(--editorial);
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.logo span {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin-left: 8px;
+    vertical-align: middle;
+    opacity: 0.75;
+}
+
+nav {
+    gap: 8px 32px;
+}
+
+nav a {
+    position: relative;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 0;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+nav a:hover::after,
+nav a.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+nav a.active {
+    border-bottom: none !important;
+    font-weight: 500;
+}
+
+/* Nút Tài khoản & Giỏ hàng tối giản không bo tròn thô */
+header nav .user-btn,
+#user-account-btn,
+.cart-btn {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 14px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--ink) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
+}
+
+header nav .user-btn:hover,
+#user-account-btn:hover,
+.cart-btn:hover {
+    background: var(--ink) !important;
+    color: var(--ground) !important;
+    border-color: var(--ink) !important;
+}
+
+.cart-btn:hover .cart-count {
+    background: var(--ground);
+    color: var(--ink);
+}
+
+.cart-count {
+    min-width: 18px;
+    height: 18px;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 0;
+}
+
+/* ── 3. Hero Section chuẩn Chiến dịch Thời trang (Campaign Hero) ── */
+.hero {
+    padding: 56px 40px 104px;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero .wrap {
+    align-items: center;
+    gap: 64px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6.2vw, 86px);
+    line-height: 0.98;
+    font-weight: 500 !important;
+}
+
+.hero-lead {
+    font-size: 15.5px;
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 440px;
+}
+
+.btn {
+    min-height: 48px;
+    padding: 0 34px;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, color 0.3s ease, opacity 0.25s ease;
+}
+
+.btn:hover {
+    opacity: 0.86;
+}
+
+.link-underline {
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+}
+
+.hero-facts {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Khung vòm sản phẩm Hero thanh thoát */
+.hero-panel {
+    padding: 40px 32px 24px;
+    border-radius: 260px 260px 0 0;
+    box-shadow: none;
+}
+
+.hero-panel img {
+    border-radius: 200px 200px 0 0;
+    transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.hero-panel:hover img {
+    transform: scale(1.03);
+}
+
+.hero-caption {
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    align-items: baseline;
+}
+
+.hero-caption strong {
+    font-family: var(--editorial);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.hero-caption span {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+/* ── 4. Dải Triết lý Thủ công (Dải nền đậm ngăn cách khu vực trưng bày) ── */
+.usp-strip {
+    background: #121829;
+    /* Nền xanh chàm đậm tạo nhịp ngắt rõ rệt ở chế độ Sáng */
+    color: #F4F2EC;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 40px 40px;
+}
+
+/* Ở chế độ Tối (Dark Mode), dùng nền xanh mực sâu hơn & viền ánh kim để tách biệt với nền trang */
+[data-theme="dark"] .usp-strip {
+    background: #06080E;
+    border-top: 1px solid rgba(214, 168, 84, 0.25);
+    border-bottom: 1px solid rgba(214, 168, 84, 0.25);
+}
+
+.usp-grid {
+    gap: 24px 48px;
+}
+
+.usp-item {
+    padding-left: 18px;
+    border-left: 1px solid rgba(214, 168, 84, 0.35);
+}
+
+.usp-item span {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: #E2B86B;
+}
+
+.usp-item strong {
+    font-family: var(--editorial);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #F4F2EC;
+}
+
+/* ── 5. Bộ sưu tập & Lưới Lookbook Thời trang ── */
+.section {
+    padding: 96px 40px;
+}
+
+.collection-head {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 52px;
+}
+
+.collection-head h2 {
+    font-size: clamp(40px, 5vw, 60px);
+    line-height: 1;
+}
+
+/* Tab danh mục kiểu tối giản gạch chân */
+.tabs {
+    gap: 6px;
+}
+
+.tab {
+    min-height: 36px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    transition: all 0.25s ease;
+}
+
+.tab:hover {
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+.tab[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--ground);
+    border-color: var(--ink);
+}
+
+.sort-select {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Lưới 4 sản phẩm / hàng chuẩn Lookbook */
+.grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 44px 22px;
+}
+
+.card-img {
+    aspect-ratio: 4 / 5;
+    /* Tỷ lệ khung đứng gọn mắt khi xếp 4 cột */
+    border: none;
+    background: var(--band);
+}
+
+/* Điều chỉnh cỡ chữ tên & giá để vừa vặn trên 4 cột */
+.card-row h3 {
+    font-family: var(--editorial);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.price {
+    font-size: 13.5px;
+}
+
+/* Tự động chia 2 cột trên màn hình vừa và 1 cột trên điện thoại */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 36px 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Thanh Xem nhanh trượt mượt từ đáy ảnh */
+.quick-view {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 13px 16px;
+    background: color-mix(in srgb, var(--ink) 92%, transparent);
+    color: var(--ground);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transform: translateY(100%);
+    opacity: 1;
+    transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.card:hover .quick-view {
+    transform: translateY(0);
+}
+
+.card-info {
+    gap: 4px;
+    padding-top: 2px;
+}
+
+.card-row h3 {
+    font-family: var(--editorial);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.price {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+}
+
+.card-meta {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.add-btn {
+    min-height: 40px;
+    margin-top: 4px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.add-btn:hover,
+.add-btn.added {
+    background: var(--ink);
+    color: var(--ground);
+    border-color: var(--ink);
+}
+
+/* ── 6. Modal Chi tiết Sản phẩm & Giỏ hàng chuẩn Boutique ── */
+#product-overlay,
+#cart-overlay {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#product-modal {
+    border: 1px solid var(--line);
+    box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.35);
+}
+
+.modal-close,
+.drawer-close {
+    border: 1px solid var(--line);
+    border-radius: 0;
+}
+
+.modal-body h2 {
+    font-size: 36px;
+}
+
+.modal-price {
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.size-btn {
+    border: 1px solid var(--line);
+    border-radius: 0;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+}
+
+.modal-add-btn {
+    border-radius: 0;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+/* ── 7. Footer Nhà mốt ── */
+footer {
+    padding: 96px 40px 48px;
+}
+
+.footer-brand .logo {
+    font-size: 34px;
+}
+
+footer h3 {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+}
+
+.news-form input {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0;
+    font-size: 13.5px;
+}
+
+.news-form button {
+    border-radius: 0;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+/* === BACKGROUND CHO TRANG SẢN PHẨM, CHẤT LIỆU, BẢNG SIZE === */
+/* Đồng bộ khung, khoảng cách & cỡ chữ chuẩn cho cả 3 trang con */
+.page-hero {
+    padding: 72px 32px !important;
+}
+
+.page-hero .wrap {
+    gap: 20px !important;
+}
+
+.page-hero h1 {
+    font-size: clamp(36px, 5vw, 60px) !important;
+    line-height: 1.06 !important;
+}
+
+.page-hero p.lead {
+    max-width: 580px !important;
+    font-size: 17px !important;
+    line-height: 1.65 !important;
+    color: #B9C4DE !important;
+}
+
+.hero-san-pham {
+    background: linear-gradient(rgba(15, 20, 28, 0.72), rgba(15, 20, 28, 0.78)), url('images/banner-lua-to-tam.jpg') center/cover no-repeat !important;
+}
+
+.hero-chat-lieu {
+    background: linear-gradient(rgba(15, 20, 28, 0.72), rgba(15, 20, 28, 0.78)), url('images/banner-dui.jpg') center/cover no-repeat !important;
+}
+
+.hero-bang-size {
+    background: linear-gradient(rgba(15, 20, 28, 0.72), rgba(15, 20, 28, 0.78)), url('images/banner-linen.jpg') center/cover no-repeat !important;
+}
+
+.hero-lookbook {
+    background: linear-gradient(rgba(15, 20, 28, 0.72), rgba(15, 20, 28, 0.78)), url('images/banner-look-book.jpg') center/cover no-repeat !important;
+    color: #f8f6f2 !important;
+}
+
+.hero-lookbook h1 {
+    color: #ffffff !important;
+}
+
+.hero-lookbook p,
+.hero-lookbook .lb-hero-desc {
+    color: #d6d9e0 !important;
+    border-left-color: rgba(244, 239, 230, 0.25) !important;
+}
+
+/* === BANNER TRANG BỘ SƯU TẬP (LUÔN GIỮ CHỮ SÁNG CẢ 2 CHẾ ĐỘ SÁNG/TỐI) === */
+.hero-bo-suu-tap {
+    background: linear-gradient(rgba(15, 22, 34, 0.78), rgba(15, 22, 34, 0.85)), url('images/banner-bo-suu-tap.jpg') center/cover no-repeat !important;
+    color: #f8f6f2 !important;
+}
+
+.hero-bo-suu-tap h1 {
+    color: #ffffff !important;
+}
+
+.hero-bo-suu-tap p,
+.hero-bo-suu-tap span {
+    color: #d6d9e0 !important;
+}
+
+.hero-bo-suu-tap a:not(.btn):not([class*="btn"]) {
+    color: #f4efe6 !important;
+    border-color: rgba(244, 239, 230, 0.5) !important;
+}
+
+/* ==========================================================================
+   CHUẨN HÓA ĐỘ CÂN ĐỐI TUYỆT ĐỐI (KHẮC PHỤC NHẤP NHÔ HEADER, MENU & CARD)
+   ========================================================================== */
+
+/* 1. Khóa cứng chiều cao & trục giữa của Header, không cho co giãn nhấp nhô khi cuộn */
+header {
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+    padding: 0 40px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+header.scrolled {
+    height: 76px !important;
+    padding: 0 40px !important;
+}
+
+header .wrap {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    gap: 24px !important;
+}
+
+/* 2. Căn thẳng hàng 1 trục ngang duy nhất cho Logo + 5 link + 3 nút chức năng */
+header .logo {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+header nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 24px !important;
+    height: 36px !important;
+}
+
+header nav a {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 36px !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+/* Ép nút Tài khoản, Switch Sáng/Tối và Giỏ hàng cao đúng 36px bằng nhau */
+header nav .user-btn,
+header nav #user-account-btn,
+header nav .cart-btn,
+header nav .ux-theme-switch,
+header nav .u447-b {
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    vertical-align: middle !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* 3. Giữ đáy các thẻ sản phẩm (nút Thêm vào giỏ) luôn thẳng hàng tăm tắp */
+.card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+}
+
+.card-info {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
+
+.card .add-btn {
+    margin-top: auto !important;
+}
+
+/* === CÂN ĐỐI HERO BỘ SƯU TẬP ĐỒNG BỘ VỚI TRANG SẢN PHẨM === */
+section.hero.hero-bo-suu-tap {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding: 64px 40px !important;
+    box-sizing: border-box !important;
+}
+
+section.hero.hero-bo-suu-tap .wrap {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.45fr) 300px !important;
+    align-items: center !important;
+    gap: 56px !important;
+    max-width: 1232px !important;
+    margin: 0 auto !important;
+}
+
+section.hero.hero-bo-suu-tap .hero-text {
+    max-width: 680px !important;
+    gap: 20px !important;
+}
+
+section.hero.hero-bo-suu-tap h1 {
+    font-size: clamp(36px, 4.6vw, 56px) !important;
+    line-height: 1.08 !important;
+    max-width: 18ch !important;
+}
+
+section.hero.hero-bo-suu-tap .hero-lead {
+    font-size: 16.5px !important;
+    line-height: 1.65 !important;
+    max-width: 56ch !important;
+}
+
+section.hero.hero-bo-suu-tap .hero-panel {
+    width: 100% !important;
+    max-width: 300px !important;
+    padding: 24px 20px 18px !important;
+    border-radius: 180px 180px 0 0 !important;
+    justify-self: end !important;
+}
+
+section.hero.hero-bo-suu-tap .hero-panel img {
+    max-width: 240px !important;
+    border-radius: 140px 140px 0 0 !important;
+}
+
+section.hero.hero-bo-suu-tap .hero-caption strong {
+    font-size: 18px !important;
+}
+
+@media (max-width: 900px) {
+    section.hero.hero-bo-suu-tap .wrap {
+        grid-template-columns: 1fr !important;
+        gap: 36px !important;
+    }
+
+    section.hero.hero-bo-suu-tap .hero-panel {
+        justify-self: start !important;
+    }
+}
+
+/* Đồng bộ kích thước gốc trên PC bằng với 4 trang còn lại */
+html {
+    font-size: 16px !important;
+}
+
+body {
+    zoom: 1 !important;
+    transform: none !important;
+}
+
+/* ==========================================================================
+   MENU 3 GẠCH (HAMBURGER) & CHỐNG TRÀN NGANG TRÊN ĐIỆN THOẠI (<= 860px)
+   ========================================================================== */
+.mobile-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 860px) {
+
+    html,
+    body {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+
+    header,
+    header.scrolled {
+        height: 64px !important;
+        min-height: 64px !important;
+        max-height: 64px !important;
+        padding: 0 16px !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 250 !important;
+    }
+
+    header .wrap {
+        width: 100% !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+    }
+
+    header .logo {
+        font-size: 24px !important;
+    }
+
+    /* Nút 3 gạch góc phải */
+    .mobile-menu-toggle {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 40px !important;
+        height: 40px !important;
+        padding: 0 !important;
+        border: 1px solid var(--line) !important;
+        background: transparent !important;
+        color: var(--ink) !important;
+        cursor: pointer !important;
+        flex-shrink: 0 !important;
+    }
+
+    .mobile-menu-toggle svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        fill: none;
+    }
+
+    /* Bảng menu dropdown nhỏ gọn nép sát góc phải bên dưới nút 3 gạch */
+    header nav {
+        display: none !important;
+        position: absolute !important;
+        top: calc(100% + 8px) !important;
+        right: 16px !important;
+        left: auto !important;
+        width: 245px !important;
+        max-width: calc(100vw - 32px) !important;
+        height: auto !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        padding: 10px 16px 16px !important;
+        background: var(--ground) !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 6px !important;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35) !important;
+        z-index: 249 !important;
+    }
+
+    header.mobile-nav-open nav {
+        display: flex !important;
+    }
+
+    header nav a {
+        height: 40px !important;
+        justify-content: flex-start !important;
+        border-bottom: 1px solid var(--line) !important;
+        font-size: 12.5px !important;
+    }
+
+    header nav .user-btn,
+    header nav #user-account-btn,
+    header nav .cart-btn,
+    header nav .ux-theme-switch {
+        width: 100% !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        justify-content: center !important;
+        margin-top: 8px !important;
+        font-size: 12px !important;
+    }
+
+    /* Căn chỉnh lề an toàn cho các section bên dưới */
+    section,
+    footer,
+    .container,
+    .wrap,
+    [class*="hero"] {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    [class*="hero"] {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    [class*="hero"] h1 {
+        font-size: clamp(28px, 7.5vw, 38px) !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Fix riêng Hero Bộ sưu tập trên mobile để không bị tràn lề phải */
+    section.hero.hero-bo-suu-tap {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 44px 20px 64px !important;
+        box-sizing: border-box !important;
+    }
+
+    section.hero.hero-bo-suu-tap .wrap,
+    section.hero.hero-bo-suu-tap .hero-text {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    section.hero.hero-bo-suu-tap h1 {
+        font-size: clamp(28px, 7.5vw, 36px) !important;
+        line-height: 1.15 !important;
+        max-width: 100% !important;
+        word-wrap: break-word !important;
+    }
+
+    section.hero.hero-bo-suu-tap .hero-lead {
+        font-size: 14.5px !important;
+        max-width: 100% !important;
+    }
+
+    .hero-lookbook,
+    .lb-hero {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 52px 20px 56px !important;
+        box-sizing: border-box !important;
+    }
+
+    .hero-lookbook .lb-hero-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    .hero-lookbook h1 {
+        font-size: clamp(28px, 7.6vw, 36px) !important;
+        line-height: 1.18 !important;
+    }
+
+    .hero-lookbook .lb-hero-desc {
+        border-left: 0 !important;
+        padding-left: 0 !important;
+        font-size: 14.5px !important;
+        max-width: 100% !important;
+    }
+
+    .page-hero {
+        min-height: 340px !important;
+        display: flex !important;
+        align-items: center !important;
+        padding: 72px 32px !important;
+    }
+
+    .page-hero .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--accent);
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        margin-top: 8px;
+    }
+
+    .page-hero .back-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}
+
+.hero-lookbook .lb-hero-desc {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    font-size: 14.5px !important;
+    max-width: 100% !important;
+}
+
+/* <--- ĐÓNG @media (max-width: 860px) TẠI ĐÂY */
+
+/* ==========================================================================
+   ĐỒNG BỘ BANNER .page-hero CHO CẢ PC VÀ MOBILE
+   ========================================================================== */
+.page-hero {
+    min-height: 360px !important;
+    padding: 72px 32px !important;
+    border-bottom: 1px solid var(--line) !important;
+    display: flex !important;
+    align-items: center !important;
+    background-size: cover !important;
+    background-position: center !important;
+    color: #F4F2EC !important;
+}
+
+.page-hero .wrap {
+    max-width: 1232px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+}
+
+.page-hero .eyebrow {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: var(--accent) !important;
+    margin: 0 !important;
+}
+
+.page-hero h1 {
+    font-family: var(--editorial) !important;
+    font-size: clamp(36px, 5vw, 60px) !important;
+    font-weight: 600 !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.015em !important;
+    max-width: 720px !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+}
+
+.page-hero p.lead {
+    font-size: 17px !important;
+    line-height: 1.65 !important;
+    color: #B9C4DE !important;
+    max-width: 580px !important;
+    margin: 0 !important;
+}
+
+.page-hero .back-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: var(--accent) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    margin-top: 8px !important;
+    width: fit-content !important;
+}
+
+.page-hero .back-link:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+}
+
+/* ==========================================================================
+   1. ĐỒNG BỘ BANNER 430PX CHO CẢ 4 TRANG (Sản phẩm, Chất liệu, Bảng size, Lookbook)
+   ========================================================================== */
+section.page-hero,
+section.page-hero.hero-san-pham,
+section.page-hero.hero-chat-lieu,
+section.page-hero.hero-bang-size,
+section.page-hero.hero-lookbook {
+    width: 100% !important;
+    height: 430px !important;
+    min-height: 430px !important;
+    max-height: 430px !important;
+    padding: 0 32px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+section.page-hero .wrap {
+    width: 100% !important;
+    max-width: 1232px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 16px !important;
+}
+
+section.page-hero .eyebrow {
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: #E2B86B !important;
+    margin: 0 !important;
+}
+
+section.page-hero h1 {
+    font-family: var(--editorial) !important;
+    font-size: clamp(36px, 4.8vw, 58px) !important;
+    font-weight: 600 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.015em !important;
+    max-width: 720px !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+}
+
+section.page-hero p.lead {
+    font-size: 16.5px !important;
+    line-height: 1.6 !important;
+    color: #D6D9E0 !important;
+    max-width: 580px !important;
+    margin: 0 !important;
+}
+
+section.page-hero .back-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: #E2B86B !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    margin-top: 6px !important;
+    width: fit-content !important;
+}
+
+@media (max-width: 900px) {
+
+    section.page-hero,
+    section.page-hero.hero-san-pham,
+    section.page-hero.hero-chat-lieu,
+    section.page-hero.hero-bang-size,
+    section.page-hero.hero-lookbook {
+        height: auto !important;
+        min-height: 300px !important;
+        max-height: none !important;
+        padding: 48px 20px !important;
+    }
+}
+
+/* ==========================================================================
+   2. KÉO SÁT PHẦN NỘI DUNG NGAY DƯỚI BANNER LÊN GIỐNG LOOKBOOK
+      (Dùng đúng bộ chọn anh em liền kề "+" thay vì ":first-of-type")
+   ========================================================================== */
+section.page-hero+section,
+section.page-hero+main,
+section.page-hero+div:not(.lb-filter-bar) {
+    padding-top: 20px !important;
+    margin-top: 0 !important;
+}
+
+/* Xóa khoảng hở đầu tiên bên trong section kế tiếp (tiêu đề Bảng size mẫu, thanh lọc, lưới vải) */
+section.page-hero+section>.wrap,
+section.page-hero+main>.wrap,
+section.page-hero+section>.wrap> :first-child,
+section.page-hero+main>.wrap> :first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Thu hẹp khoảng cách giữa khối Bảng size mẫu và khối Thiết kế phù hợp bên dưới */
+section.page-hero.hero-bang-size+section,
+section.page-hero.hero-bang-size+main>section:first-child {
+    padding-bottom: 32px !important;
+    margin-bottom: 0 !important;
+}
+
+section.page-hero.hero-bang-size+section+section,
+section.page-hero.hero-bang-size+main>section:nth-child(2),
+section.page-hero.hero-bang-size~section+section {
+    padding-top: 32px !important;
+    margin-top: 0 !important;
+}
+
+header .user-btn,
+html body header .user-btn {
+    background: #ffffff !important;
+    color: #2f2a24 !important;
+    border: 1.5px solid #ffffff !important;
+}
+
+header .user-btn:hover,
+html body header .user-btn:hover {
+    background: #f5f0e8 !important;
+    color: #2f2a24 !important;
+}
+
+/* Đồng bộ tuyệt đối nút Đăng nhập / Tài khoản trên tất cả các trang */
+html body header nav .user-btn,
+html body header nav #user-account-btn,
+html[data-theme="dark"] body header nav .user-btn,
+html[data-theme="dark"] body header nav #user-account-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    padding: 0 14px !important;
+    background: #FFFFFF !important;
+    color: #14224B !important;
+    border: 1.5px solid #FFFFFF !important;
+    border-radius: 0 !important;
+    font-family: var(--sans) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    cursor: pointer !important;
+}
+
+/* Sửa từ: html body header nav .user-btn ... */
+html body header .user-btn,
+html body header #user-account-btn,
+html[data-theme="dark"] body header .user-btn,
+html[data-theme="dark"] body header #user-account-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    padding: 0 14px !important;
+    background: #FFFFFF !important;
+    color: #14224B !important;
+    border: 1.5px solid #FFFFFF !important;
+    border-radius: 0 !important;
+    font-family: var(--sans) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    cursor: pointer !important;
+}
+
+html body header .user-btn svg,
+html body header #user-account-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+    stroke: #14224B !important;
+    flex-shrink: 0 !important;
+}
+
+html body header .user-btn:hover,
+html body header #user-account-btn:hover,
+html[data-theme="dark"] body header .user-btn:hover,
+html[data-theme="dark"] body header #user-account-btn:hover {
+    background: #F4F2EC !important;
+    color: #14224B !important;
+    border-color: #F4F2EC !important;
+}
+
+/* ── Đồng bộ Header & Navigation ── */
+header {
+    padding: 18px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: box-shadow .25s, border-color .25s;
+}
+
+header.scrolled {
+    border-bottom-color: var(--line);
+    box-shadow: 0 4px 20px rgba(20, 34, 75, .08);
+}
+
+header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+}
+
+.logo {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.logo span {
+    font-weight: 500;
+    margin-left: 6px;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 8px 24px;
+}
+
+header nav>a,
+header nav .nav-item-has-mega>a {
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 10px 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+header nav>a.active,
+header nav .nav-item-has-mega>a.active {
+    font-weight: 600;
+    border-bottom: 2px solid var(--ink);
+}
+
+/* ── Mega Menu & Mũi tên chuẩn ── */
+nav .nav-item-has-mega {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+}
+
+nav .nav-item-has-mega>a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+}
+
+/* Ẩn span cũ nếu HTML có sẵn để dùng chung 1 mũi tên ::after đồng bộ toàn site */
+nav .nav-item-has-mega .nav-caret {
+    display: none !important;
+}
+
+nav .nav-item-has-mega>a::after {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid currentColor;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+nav .nav-item-has-mega:hover>a {
+    color: #E3AE3F;
+}
+
+nav .nav-item-has-mega:hover>a::after {
+    transform: rotate(180deg);
+    border-top-color: #E3AE3F;
+}
+
+.mega-dropdown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    width: 100%;
+    background: #14224B;
+    color: #F4F6FA;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 40px rgba(10, 15, 29, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+    z-index: 999;
+    padding: 36px 32px 42px;
+}
+
+[data-theme="dark"] .mega-dropdown {
+    background: #0B1120;
+    border-top: 1px solid var(--line);
+}
+
+.mega-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: 0;
+    right: 0;
+    height: 18px;
+}
+
+nav .nav-item-has-mega:hover .mega-dropdown,
+nav .nav-item-has-mega:focus-within .mega-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.mega-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 40px;
+}
+
+.mega-col-title {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #E3AE3F;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mega-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mega-links a {
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #F4F6FA !important;
+    padding: 4px 0 !important;
+    border-bottom: none !important;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mega-links a:hover {
+    color: #E3AE3F !important;
+    transform: translateX(4px);
+}
+
+.mega-links a span.sub-note {
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: rgba(244, 246, 250, 0.6);
+}
+
+@media (max-width: 900px) {
+    header nav {
+        flex-wrap: wrap;
+    }
+
+    .mega-inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+/* Đổi hiệu ứng mũi tên từ xoay vòng sang lật dọc lên/xuống */
+.has-megamenu .nav-arrow,
+.has-megamenu .arrow-icon,
+.has-megamenu>a svg,
+.has-megamenu>a i,
+.has-megamenu>a::after {
+    display: inline-block;
+    transition: transform 0.25s ease !important;
+}
+
+.has-megamenu:hover .nav-arrow,
+.has-megamenu:hover .arrow-icon,
+.has-megamenu:hover>a svg,
+.has-megamenu:hover>a i,
+.has-megamenu:hover>a::after,
+.has-megamenu.active>a svg,
+.has-megamenu.active>a i,
+.has-megamenu.active>a::after {
+    transform: scaleY(-1) !important;
+}
+
+nav .nav-item-has-mega.is-dismissed .mega-dropdown {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(-10px) scaleY(0.86) !important;
+}
+
+/* 1. Chuyển cảnh mượt giữa các file HTML khác nhau */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: 0.22s cubic-bezier(0.4, 0, 1, 1) both fadeOutScale;
+}
+
+::view-transition-new(root) {
+    animation: 0.32s cubic-bezier(0.16, 1, 0.3, 1) both fadeInScale;
+}
+
+/* Giữ nguyên thanh Header đứng yên khi chuyển trang, chỉ chuyển phần nội dung */
+header {
+    view-transition-name: main-header;
+}
+
+@keyframes fadeOutScale {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Lớp phủ màn hình chống chớp trắng (Fallback cho trình duyệt cũ) */
+body {
+    opacity: 1;
+    transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Hiệu ứng xuất hiện mượt khi đổi chế độ bên trong trang Bảng size & Chất liệu */
+@keyframes panelSmoothEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body.mode-guide #size-guide-section,
+body.mode-recommend #size-recommend-section,
+.mat-card.is-entering {
+    animation: panelSmoothEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
