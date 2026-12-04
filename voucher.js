@@ -2,7 +2,7 @@
  * Tơ Studio - Shopee-Style Voucher Engine (voucher.js)
  * Tích hợp đầy đủ:
  * - Phân loại Voucher Shopee: Giảm giá Shop, Freeship, Hoàn Xu/Tích điểm, Flash Sale có thanh tiến độ & đếm ngược
- * - Kho lưu trữ đồng bộ cho cả trang chủ (Web_Test.html), trang Săn Voucher (voucher.html) và trang thanh toán (thanh-toan.html)
+ * - Kho lưu trữ đồng bộ cho cả trang chủ (index.html), trang Săn Voucher (voucher.html) và trang thanh toán (thanh-toan.html)
  * - Cơ chế chọn mã kiểu Shopee (Bottom/Center Modal chọn tối đa 1 Voucher giảm giá + 1 Mã Freeship, tự động gợi ý mã giảm sâu nhất)
  */
 (function () {
@@ -564,7 +564,7 @@
         </div>`;
     }
 
-    // 5. TỰ ĐỘNG HIỂN THỊ DẢI SĂN VOUCHER TRÊN TRANG CHỦ (Web_Test.html)
+    // 5. TỰ ĐỘNG HIỂN THỊ DẢI SĂN VOUCHER TRÊN TRANG CHỦ (index.html)
     function mountHomeVoucherStrip() {
         const collectionEl = document.getElementById('collection');
         // Chỉ chạy trên trang chủ (nơi có #collection và không phải trang voucher.html)

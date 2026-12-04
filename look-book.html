@@ -3202,9 +3202,9 @@
 
     <header>
         <div class="wrap">
-            <a class="logo" href="Web_Test.html">Tơ<span>Studio</span></a>
+            <a class="logo" href="index.html">Tơ<span>Studio</span></a>
             <nav>
-                <a href="Web_Test.html">Bộ sưu tập</a>
+                <a href="index.html">Bộ sưu tập</a>
 
                 <!-- Mục Sản phẩm có Mega Menu (chỉ 1 mũi tên từ CSS ::after) -->
                 <div class="nav-item-has-mega">
@@ -3335,7 +3335,7 @@
             <h1>Kho lưu trữ bản phối toàn bộ bộ sưu tập.</h1>
             <p class="lead">Tất cả các công thức phối đồ được tuyển chọn tự động từ các thiết kế lụa tơ tằm, đũi và
                 linen của Tơ Studio — kết hợp hài hòa giữa áo, quần, váy và áo khoác ngoài theo từng dịp mặc.</p>
-            <a class="back-link" href="Web_Test.html">← Quay lại Bộ sưu tập</a>
+            <a class="back-link" href="index.html">← Quay lại Bộ sưu tập</a>
         </div>
     </section>
 
@@ -3380,7 +3380,7 @@
                 <div style="display:flex; gap:48px; flex-wrap:wrap; font-size:15px;">
                     <div>
                         <p class="eyebrow" style="margin-bottom:10px;">Khám phá</p>
-                        <p style="margin-bottom:6px;"><a href="Web_Test.html" style="color:#EFF1F4;">Bộ sưu tập Sương
+                        <p style="margin-bottom:6px;"><a href="index.html" style="color:#EFF1F4;">Bộ sưu tập Sương
                                 Sớm</a></p>
                         <p style="margin-bottom:6px;"><a href="san-pham.html" style="color:#EFF1F4;">Tất cả sản phẩm</a>
                         </p>
@@ -3395,7 +3395,7 @@
             </div>
             <div class="footer-bottom">
                 <span>© 2026 Tơ Studio. Lookbook Archive.</span>
-                <a href="Web_Test.html" style="color:var(--accent); font-weight:600;">← Quay lại trang chủ</a>
+                <a href="index.html" style="color:var(--accent); font-weight:600;">← Quay lại trang chủ</a>
             </div>
         </div>
     </footer>
@@ -4066,7 +4066,7 @@
         refreshStoreState();
     </script>
     <script>
-        // ── Đồng bộ Auth Modal, Hồ sơ & BroadcastChannel với Web_Test.html ──
+        // ── Đồng bộ Auth Modal, Hồ sơ & BroadcastChannel với index.html ──
         const authOverlayEl = document.getElementById('auth-overlay');
         const profileOverlayEl = document.getElementById('profile-overlay');
         const tabLoginBtn = document.getElementById('tab-login');
@@ -4835,7 +4835,7 @@
             showToast('Đã đăng xuất');
         });
 
-        // Đồng bộ real-time giữa các tab (Web_Test.html <-> san-pham.html)
+        // Đồng bộ real-time giữa các tab (index.html <-> san-pham.html)
         function syncAllAcrossTabs() {
             if (getCurrentUser() && !isVerifiedMember()) {
                 localStorage.removeItem('to_studio_current_user');

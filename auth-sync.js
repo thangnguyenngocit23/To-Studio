@@ -1,4 +1,4 @@
-// auth-sync.js — Đồng bộ 100% logic mật khẩu, khóa 30s (to_studio_login_lock_state_v1), OTP (#026), Social (#402) & Hồ Sơ từ Web_Test.html
+// auth-sync.js — Đồng bộ 100% logic mật khẩu, khóa 30s (to_studio_login_lock_state_v1), OTP (#026), Social (#402) & Hồ Sơ từ index.html
 (function () {
     const syncChannel = 'BroadcastChannel' in window ? new BroadcastChannel('to_studio_sync') : null;
     function notifySync(type = 'auth_changed') {
@@ -52,7 +52,7 @@
             background: #E2DDD3 !important; border-color: #E2DDD3 !important;
         }
 
-        /* ── Welcome / Auth Modal (Gốc từ Web_Test.html) ── */
+        /* ── Welcome / Auth Modal (Gốc từ index.html) ── */
         #auth-overlay {
             display: none; position: fixed; inset: 0; background: rgba(10, 12, 20, .68);
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -286,7 +286,7 @@
         }
         .auth-guest-btn:hover { color: var(--u244-ink); box-shadow: inset 0 0 0 1.5px var(--u244-ink-3); }
 
-        /* ── Lockout 30s Screen (Gốc từ Web_Test.html .u067-lockout) ── */
+        /* ── Lockout 30s Screen (Gốc từ index.html .u067-lockout) ── */
         .u067-lockout {
             display: none; flex-direction: column; align-items: center; text-align: center;
             padding: 8px 0 4px; animation: authFadeIn .3s cubic-bezier(.16, 1, .3, 1);
@@ -343,7 +343,7 @@
         .u067-mail { background: transparent; box-shadow: inset 0 0 0 1.5px var(--u244-line, #C3CBDA); color: var(--u244-ink, #14224B); }
         .u067-mail:hover { background: var(--band, #E1E6F0); }
 
-        /* ── Social Sign-in (Lucian Labs #402 từ Web_Test.html) ── */
+        /* ── Social Sign-in (Lucian Labs #402 từ index.html) ── */
         .u402 {
             --ux-ease: cubic-bezier(.2, .8, .2, 1); --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
             position: relative; width: 100%; display: flex; flex-direction: column; align-items: center;
@@ -408,7 +408,7 @@
         .u402-b.is-pick { z-index: 1; }
         .u402-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-        /* ── Shopee-style Account Profile Modal (Gốc từ Web_Test.html) ── */
+        /* ── Shopee-style Account Profile Modal (Gốc từ index.html) ── */
         #profile-overlay {
             display: none; position: fixed; inset: 0; background: rgba(10, 12, 20, .72);
             backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -548,7 +548,7 @@
         else navEl.appendChild(userBtn);
     }
 
-    // Chèn HTML Auth Modal & Profile Modal (Gốc từ Web_Test.html)
+    // Chèn HTML Auth Modal & Profile Modal (Gốc từ index.html)
     const modalsContainer = document.createElement('div');
     modalsContainer.innerHTML = `
     <div id="profile-overlay" role="dialog" aria-modal="true" aria-labelledby="acc-panel-title">
@@ -660,7 +660,7 @@
                     <button class="auth-submit" id="login-submit-btn" type="submit">Đăng nhập</button>
                 </form>
 
-                <!-- Màn hình khóa tạm thời 30s khi nhập sai 5 lần (Lucian #067 từ Web_Test.html) -->
+                <!-- Màn hình khóa tạm thời 30s khi nhập sai 5 lần (Lucian #067 từ index.html) -->
                 <div class="u067-lockout" id="login-lockout-screen" role="region" aria-label="Tạm khóa đăng nhập">
                     <div class="u067-dial" id="u067-dial" role="timer" aria-live="off">
                         <svg viewBox="0 0 168 168" aria-hidden="true">
@@ -844,7 +844,7 @@
         toastTimer = setTimeout(() => toastEl.classList.remove('show', 'visible'), 2500);
     };
 
-    // ── Biến DOM & State đồng bộ 100% từ Web_Test.html ──
+    // ── Biến DOM & State đồng bộ 100% từ index.html ──
     const authOverlayEl = document.getElementById('auth-overlay');
     const tabLoginBtn = document.getElementById('tab-login');
     const tabRegisterBtn = document.getElementById('tab-register');
@@ -962,7 +962,7 @@
         loginRememberBtn.setAttribute('aria-checked', String(next));
     });
 
-    // ── Form Validator (#244 y hệt Web_Test.html) ──
+    // ── Form Validator (#244 y hệt index.html) ──
     function createInteractiveFormValidator(formEl, fieldConfigs, agreeBtn = null) {
         const ul = formEl.querySelector('.u244-sb ul');
         const ct = formEl.querySelector('.u244-ct');
@@ -1136,7 +1136,7 @@
         return `•••• ${digits.slice(-4)}`;
     }
 
-    // ── Controller OTP (#026 y hệt Web_Test.html) ──
+    // ── Controller OTP (#026 y hệt index.html) ──
     const otpController = (() => {
         const box = document.getElementById('u026-box');
         const input = document.getElementById('otp-real-input');
@@ -1566,7 +1566,7 @@
         }, prefersReducedMotion ? 0 : 650);
     });
 
-    // ── Shopee-style Profile Modal (Gốc từ Web_Test.html) ──
+    // ── Shopee-style Profile Modal (Gốc từ index.html) ──
     const profileOverlayEl = document.getElementById('profile-overlay');
     let tempAvatarDataUrl = '';
     let editingPhone = false, editingEmail = false, editingDob = false;
@@ -1825,7 +1825,7 @@
         else openAuthModal('login');
     });
 
-    // ── Khóa tạm thời 30 giây sau 5 lần nhập sai mật khẩu (DÙNG CHUNG KEY to_studio_login_lock_state_v1 VỚI Web_Test.html) ──
+    // ── Khóa tạm thời 30 giây sau 5 lần nhập sai mật khẩu (DÙNG CHUNG KEY to_studio_login_lock_state_v1 VỚI index.html) ──
     (function initLoginLockout() {
         const MAX_ATTEMPTS = 5;
         const LOCK_SECONDS = 30;
@@ -1971,7 +1971,7 @@
         renderDigits('0:30');
     })();
 
-    // ── Social Sign-in Controller (#402 gốc từ Web_Test.html) ──
+    // ── Social Sign-in Controller (#402 gốc từ index.html) ──
     (function initSocialSignIn() {
         const root = document.getElementById('u402-social-root');
         if (!root) return;
