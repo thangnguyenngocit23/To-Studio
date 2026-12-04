@@ -420,16 +420,24 @@
             cursor: pointer;
         }
 
+        .cart-btn .cart-count,
         .cart-count {
             min-width: 24px;
+            width: 24px;
+            /* hoặc dùng min-width: 24px; padding: 0 5px; nếu số >= 10 */
             height: 24px;
-            padding: 0 6px;
+            padding: 0;
+            border-radius: 0;
+            /* đảm bảo góc vuông vức */
             display: inline-flex;
             align-items: center;
             justify-content: center;
             background: var(--ink);
             color: var(--ground);
             font-size: 13px;
+            font-weight: 700;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
         }
 
         /* Page Header */
@@ -3703,6 +3711,12 @@
                                 </span>
                             </button>
                         </li>
+                        <li>
+                            <button type="button" class="md-link" id="md-open-cart-btn">
+                                <span>Giỏ hàng</span>
+                                <span class="md-cart-pill" id="md-cart-count">0</span>
+                            </button>
+                        </li>
                     </ul>
 
                     <div class="md-footer">
@@ -4376,8 +4390,21 @@
         document.querySelector('.cart-btn').addEventListener('click', () => { renderDrawer(); openDrawer(); });
 
         function renderCount() {
-            countEl.textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+            const totalQty = Object.values(cart).reduce((a, b) => a + b, 0);
+            if (countEl) countEl.textContent = totalQty;
+            const mobileBadge = document.getElementById('mobile-cart-count');
+            const drawerBadge = document.getElementById('md-cart-count');
+            if (mobileBadge) mobileBadge.textContent = totalQty;
+            if (drawerBadge) drawerBadge.textContent = totalQty;
         }
+
+        document.getElementById('md-open-cart-btn')?.addEventListener('click', () => {
+            document.getElementById('md-close-btn')?.click();
+            setTimeout(() => {
+                renderDrawer();
+                openDrawer();
+            }, 150);
+        });
 
         function renderDrawer() {
             const entries = Object.entries(cart).filter(([, q]) => q > 0);
@@ -5625,6 +5652,46 @@
                 font-size: 13px;
                 font-weight: 600;
                 cursor: pointer;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .mobile-cart-shortcut {
+                position: relative;
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                border: 1.5px solid var(--ink);
+                border-radius: 8px;
+                background: transparent;
+                color: var(--ink);
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+
+            .mobile-cart-badge,
+            .md-cart-pill {
+                min-width: 20px;
+                height: 20px;
+                padding: 0 5px;
+                border-radius: 999px;
+                background: var(--ink);
+                color: var(--ground);
+                font-size: 11.5px;
+                font-weight: 700;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .mobile-cart-badge {
+                position: absolute;
+                top: -6px;
+                right: -6px;
+                background: var(--accent);
+                color: #14224B;
             }
         }
     </style>
