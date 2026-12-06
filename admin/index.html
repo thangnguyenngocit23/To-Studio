@@ -728,6 +728,7 @@
             <button class="side-btn" data-view="products" type="button">Sản phẩm</button>
             <button class="side-btn" data-view="orders" type="button">Đơn hàng</button>
             <button class="side-btn" data-view="customers" type="button">Tài khoản khách hàng</button>
+            <button class="side-btn" data-view="maintenance" type="button">Bảo trì web</button>
         </nav>
 
         <div class="side-footer">
@@ -1477,6 +1478,120 @@
         });
 
         render();
+    </script>
+    <script>
+        (function () {
+            const SERVER_KEY = 'to_studio_mock_server_maintenance';
+            const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('to_studio_sync') : null;
+            const viewRootEl = document.getElementById('view-root');
+            const viewTitleEl = document.getElementById('view-title');
+
+            const DEFAULT_STATE = {
+                enabled: false,
+                title: 'Website đang bảo trì',
+                message: 'Tơ Studio đang nâng cấp hệ thống và sẽ sớm hoạt động trở lại.',
+                eta: ''
+            };
+
+            function readServerStore() {
+                try {
+                    return { ...DEFAULT_STATE, ...(JSON.parse(localStorage.getItem(SERVER_KEY) || 'null') || {}) };
+                } catch {
+                    return { ...DEFAULT_STATE };
+                }
+            }
+
+            function writeServerStore(next) {
+                localStorage.setItem(SERVER_KEY, JSON.stringify(next));
+                if (ch) {
+                    ch.postMessage({ type: 'maintenance_changed', payload: next });
+                }
+                return next;
+            }
+
+            // Mô phỏng fetch('/api/maintenance') có độ trễ mạng
+            async function mockServerApi(method = 'GET', body = null) {
+                await new Promise(resolve => setTimeout(resolve, 180));
+                if (method === 'GET') {
+                    return { status: 200, data: readServerStore() };
+                }
+                if (method === 'POST') {
+                    const current = readServerStore();
+                    const updated = writeServerStore({
+                        enabled: typeof body?.enabled === 'boolean' ? body.enabled : current.enabled,
+                        title: (body?.title ?? current.title).trim() || DEFAULT_STATE.title,
+                        message: (body?.message ?? current.message).trim() || DEFAULT_STATE.message,
+                        eta: (body?.eta ?? current.eta).trim()
+                    });
+                    return { status: 200, data: updated };
+                }
+                return { status: 405, data: null };
+            }
+
+            async function renderMaintenanceView() {
+                if (!viewRootEl) return;
+                if (viewTitleEl) viewTitleEl.textContent = 'Bảo trì web (Mock Server)';
+                const res = await mockServerApi('GET');
+                const st = res.data;
+
+                viewRootEl.innerHTML = `
+      <section class="panel" style="max-width:720px;">
+        <div class="panel-head">
+          <h2>Mô phỏng Server · Chế độ bảo trì</h2>
+          <span class="pill ${st.enabled ? 'pill-new' : ''}">
+            ${st.enabled ? 'SIMULATED 503 · ĐANG BẢO TRÌ' : 'SIMULATED 200 · ĐANG HOẠT ĐỘNG'}
+          </span>
+        </div>
+        <form id="mock-maint-form" style="padding:24px;display:flex;flex-direction:column;gap:16px;">
+          <label class="form-check" style="font-size:15px;font-weight:600;">
+            <input type="checkbox" id="mm-enabled" ${st.enabled ? 'checked' : ''}>
+            Bật bảo trì trên Mock Server
+          </label>
+          <label class="form-field">Tiêu đề hiển thị cho khách
+            <input type="text" id="mm-title" value="${st.title.replace(/"/g, '&quot;')}" required>
+          </label>
+          <label class="form-field">Nội dung thông báo
+            <textarea id="mm-msg" rows="3" required>${st.message}</textarea>
+          </label>
+          <label class="form-field">Thời gian mở lại dự kiến (tùy chọn)
+            <input type="text" id="mm-eta" value="${st.eta.replace(/"/g, '&quot;')}" placeholder="VD: 16:00 hôm nay">
+          </label>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn" type="submit">Gửi cập nhật tới Server</button>
+            <button class="btn-sm" type="button" id="mm-quick-btn">
+              ${st.enabled ? 'Tắt bảo trì ngay' : 'Bật bảo trì ngay'}
+            </button>
+          </div>
+        </form>
+      </section>
+    `;
+
+                document.getElementById('mock-maint-form')?.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    await mockServerApi('POST', {
+                        enabled: document.getElementById('mm-enabled').checked,
+                        title: document.getElementById('mm-title').value,
+                        message: document.getElementById('mm-msg').value,
+                        eta: document.getElementById('mm-eta').value
+                    });
+                    await renderMaintenanceView();
+                    if (typeof showToast === 'function') showToast('✓ Mock Server đã cập nhật trạng thái');
+                });
+
+                document.getElementById('mm-quick-btn')?.addEventListener('click', async () => {
+                    const current = readServerStore();
+                    const resp = await mockServerApi('POST', { ...current, enabled: !current.enabled });
+                    await renderMaintenanceView();
+                    if (typeof showToast === 'function') {
+                        showToast(resp.data.enabled ? '✓ Đã bật bảo trì (Mock Server)' : '✓ Đã tắt bảo trì (Mock Server)');
+                    }
+                });
+            }
+
+            document.querySelector('[data-view="maintenance"]')?.addEventListener('click', () => {
+                setTimeout(renderMaintenanceView, 0);
+            });
+        })();
     </script>
 </body>
 

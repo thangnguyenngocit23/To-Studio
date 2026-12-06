@@ -6433,7 +6433,67 @@
 
         document.addEventListener('DOMContentLoaded', syncMobileCartCount);
     </script>
+    <script>
+        (function () {
+            const SERVER_KEY = 'to_studio_mock_server_maintenance';
+            const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('to_studio_sync') : null;
 
+            async function fetchMockMaintenance() {
+                await new Promise(resolve => setTimeout(resolve, 120));
+                try {
+                    return JSON.parse(localStorage.getItem(SERVER_KEY) || 'null');
+                } catch {
+                    return null;
+                }
+            }
+
+            function renderSimulatedMaintenance(cfg) {
+                let overlay = document.getElementById('mock-maint-overlay');
+                if (!cfg || !cfg.enabled) {
+                    if (overlay) overlay.remove();
+                    return;
+                }
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.id = 'mock-maint-overlay';
+                    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#14224B;color:#EEF1F8;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;';
+                    document.body.appendChild(overlay);
+                }
+                overlay.innerHTML = `
+      <div style="max-width:520px;width:100%;background:#161F3B;border:1.5px solid #283558;padding:36px 28px;display:flex;flex-direction:column;gap:14px;align-items:center;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;background:#E3AE3F;color:#14224B;">Mock Server · Bảo trì</span>
+        <h2 style="margin:0;font-size:28px;">${cfg.title || 'Website đang bảo trì'}</h2>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#B9C4DE;">${cfg.message || 'Hệ thống đang được cập nhật, vui lòng quay lại sau.'}</p>
+        ${cfg.eta ? `<p style="margin:0;font-size:13px;color:#E3AE3F;">Dự kiến mở lại: ${cfg.eta}</p>` : ''}
+      </div>
+    `;
+            }
+
+            async function syncFromMockServer() {
+                const data = await fetchMockMaintenance();
+                renderSimulatedMaintenance(data);
+            }
+
+            if (ch) {
+                ch.addEventListener('message', (e) => {
+                    if (e.data && e.data.type === 'maintenance_changed') {
+                        renderSimulatedMaintenance(e.data.payload);
+                    }
+                });
+            }
+
+            window.addEventListener('storage', (e) => {
+                if (e.key === SERVER_KEY && e.newValue) {
+                    renderSimulatedMaintenance(JSON.parse(e.newValue));
+                }
+            });
+
+            syncFromMockServer();
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) syncFromMockServer();
+            });
+        })();
+    </script>
 </body>
 
 </html>
