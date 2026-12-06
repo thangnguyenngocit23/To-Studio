@@ -6494,6 +6494,256 @@
             });
         })();
     </script>
+    <style>
+        #mock-maint-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: color-mix(in srgb, var(--ground, #EFF1F4) 84%, transparent);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--ink, #14224B);
+            font-family: var(--body, 'Be Vietnam Pro', system-ui, sans-serif);
+            animation: maintFadeIn .28s ease;
+        }
+
+        @keyframes maintFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .maint-card {
+            width: min(540px, 100%);
+            background: var(--surface, #FFFFFF);
+            border: 1.5px solid var(--ink, #14224B);
+            box-shadow: 0 24px 60px rgba(20, 34, 75, .18);
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .maint-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--line, #C3CBDA);
+        }
+
+        .maint-logo {
+            font-family: var(--display, 'Bricolage Grotesque', sans-serif);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -.02em;
+            color: var(--ink, #14224B);
+        }
+
+        .maint-logo span {
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .maint-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: var(--accent, #E3AE3F);
+            color: #14224B;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .maint-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #14224B;
+            animation: maintPulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes maintPulse {
+
+            0%,
+            100% {
+                transform: scale(.85);
+                opacity: .65;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .maint-title {
+            font-family: var(--display, 'Bricolage Grotesque', sans-serif);
+            font-size: clamp(26px, 4vw, 34px);
+            line-height: 1.12;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            margin: 0;
+        }
+
+        .maint-desc {
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: var(--ink-soft, #4B5775);
+            margin: 0;
+        }
+
+        .maint-eta {
+            padding: 12px 14px;
+            background: var(--band, #E1E6F0);
+            border-left: 3px solid var(--accent, #E3AE3F);
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ink, #14224B);
+        }
+
+        .maint-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 8px;
+        }
+
+        .maint-btn {
+            min-height: 44px;
+            padding: 0 20px;
+            border: 0;
+            background: var(--ink, #14224B);
+            color: var(--ground, #EFF1F4);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity .2s, transform .15s;
+        }
+
+        [data-theme="dark"] .maint-btn {
+            background: var(--accent, #E3AE3F);
+            color: #14224B;
+        }
+
+        .maint-btn:hover {
+            opacity: .92;
+        }
+
+        .maint-btn:active {
+            transform: scale(.98);
+        }
+
+        .maint-note {
+            font-size: 12.5px;
+            color: var(--ink-soft, #4B5775);
+        }
+    </style>
+
+    <script>
+        (function () {
+            const SERVER_KEY = 'to_studio_mock_server_maintenance';
+            const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('to_studio_sync') : null;
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            async function fetchMockMaintenance() {
+                await new Promise(resolve => setTimeout(resolve, 100));
+                try {
+                    return JSON.parse(localStorage.getItem(SERVER_KEY) || 'null');
+                } catch {
+                    return null;
+                }
+            }
+
+            function renderSimulatedMaintenance(cfg) {
+                let overlay = document.getElementById('mock-maint-overlay');
+                if (!cfg || !cfg.enabled) {
+                    if (overlay) overlay.remove();
+                    return;
+                }
+
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.id = 'mock-maint-overlay';
+                    overlay.setAttribute('role', 'dialog');
+                    overlay.setAttribute('aria-modal', 'true');
+                    document.body.appendChild(overlay);
+                }
+
+                const title = escapeHtml(cfg.title || 'Website đang bảo trì');
+                const message = escapeHtml(cfg.message || 'Tơ Studio đang nâng cấp hệ thống và sẽ sớm hoạt động trở lại.');
+                const eta = escapeHtml(cfg.eta || '');
+
+                overlay.innerHTML = `
+      <div class="maint-card">
+        <div class="maint-top">
+          <div class="maint-logo">Tơ<span>Studio</span></div>
+          <div class="maint-badge"><span class="maint-dot"></span>Đang bảo trì</div>
+        </div>
+        <h2 class="maint-title">${title}</h2>
+        <p class="maint-desc">${message}</p>
+        ${eta ? `<div class="maint-eta">Dự kiến hoạt động lại: ${eta}</div>` : ''}
+        <div class="maint-actions">
+          <button type="button" class="maint-btn" id="maint-recheck-btn">Kiểm tra lại ngay</button>
+          <span class="maint-note">Tự động đồng bộ trạng thái</span>
+        </div>
+      </div>
+    `;
+
+                document.getElementById('maint-recheck-btn')?.addEventListener('click', () => {
+                    syncFromMockServer();
+                });
+            }
+
+            async function syncFromMockServer() {
+                const data = await fetchMockMaintenance();
+                renderSimulatedMaintenance(data);
+            }
+
+            if (ch) {
+                ch.addEventListener('message', (e) => {
+                    if (e.data && e.data.type === 'maintenance_changed') {
+                        renderSimulatedMaintenance(e.data.payload);
+                    }
+                });
+            }
+
+            window.addEventListener('storage', (e) => {
+                if (e.key === SERVER_KEY && e.newValue) {
+                    renderSimulatedMaintenance(JSON.parse(e.newValue));
+                }
+            });
+
+            syncFromMockServer();
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) syncFromMockServer();
+            });
+        })();
+    </script>
 </body>
 
 </html>
