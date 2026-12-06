@@ -6499,161 +6499,184 @@
             position: fixed;
             inset: 0;
             z-index: 99999;
+            background: #F4F6FB;
+            color: #1B2236;
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            overflow-y: auto;
+        }
+
+        .m56-wrap {
+            position: relative;
+            min-height: 100%;
+            width: 100%;
+            padding: 36px 48px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 24px;
-            background: color-mix(in srgb, var(--ground, #EFF1F4) 84%, transparent);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            color: var(--ink, #14224B);
-            font-family: var(--body, 'Be Vietnam Pro', system-ui, sans-serif);
-            animation: maintFadeIn .28s ease;
+            justify-content: space-between;
+            gap: 32px;
+            overflow: hidden;
+            box-sizing: border-box;
         }
 
-        @keyframes maintFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .m56-brand-mark {
+            position: absolute;
+            top: 32px;
+            left: 48px;
+            z-index: 3;
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: #E11D2A;
         }
 
-        .maint-card {
-            width: min(540px, 100%);
-            background: var(--surface, #FFFFFF);
-            border: 1.5px solid var(--ink, #14224B);
-            box-shadow: 0 24px 60px rgba(20, 34, 75, .18);
-            padding: 36px 32px;
+        .m56-left {
+            position: relative;
+            z-index: 3;
+            max-width: 460px;
+            padding-top: 24px;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
 
-        .maint-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--line, #C3CBDA);
+        .m56-h1 {
+            margin: 0;
+            font-size: clamp(40px, 5.2vw, 64px);
+            line-height: 1.06;
+            font-weight: 700;
+            color: #1E2433;
+            letter-spacing: -0.025em;
         }
 
-        .maint-logo {
-            font-family: var(--display, 'Bricolage Grotesque', sans-serif);
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: -.02em;
-            color: var(--ink, #14224B);
+        .m56-h1 span.m56-light {
+            display: block;
+            font-weight: 300;
+            color: #2A3142;
         }
 
-        .maint-logo span {
+        .m56-subhead {
+            margin: 4px 0 0;
+            font-size: clamp(15px, 1.8vw, 21px);
+            font-weight: 300;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: #7D8496;
+        }
+
+        .m56-desc {
+            margin: 0;
+            max-width: 390px;
+            font-size: 13px;
+            line-height: 1.65;
+            color: #7A8194;
+        }
+
+        .m56-eta {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #5B3DF5;
+        }
+
+        .m56-thanks-pill {
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: stretch;
+            border-radius: 999px;
+            overflow: hidden;
+            box-shadow: 0 10px 26px rgba(66, 56, 170, 0.14);
+            align-self: flex-start;
+            background: #FFFFFF;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .m56-thanks-text {
+            background: #FFFFFF;
+            color: #1E2433;
+            font-size: 16px;
             font-weight: 500;
-            margin-left: 4px;
-        }
-
-        .maint-badge {
+            padding: 13px 28px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
-            background: var(--accent, #E3AE3F);
-            color: #14224B;
-            font-size: 11.5px;
-            font-weight: 700;
-            letter-spacing: .1em;
-            text-transform: uppercase;
         }
 
-        .maint-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #14224B;
-            animation: maintPulse 1.5s infinite ease-in-out;
-        }
-
-        @keyframes maintPulse {
-
-            0%,
-            100% {
-                transform: scale(.85);
-                opacity: .65;
-            }
-
-            50% {
-                transform: scale(1.2);
-                opacity: 1;
-            }
-        }
-
-        .maint-title {
-            font-family: var(--display, 'Bricolage Grotesque', sans-serif);
-            font-size: clamp(26px, 4vw, 34px);
-            line-height: 1.12;
-            font-weight: 700;
-            letter-spacing: -.02em;
-            margin: 0;
-        }
-
-        .maint-desc {
-            font-size: 15.5px;
-            line-height: 1.65;
-            color: var(--ink-soft, #4B5775);
-            margin: 0;
-        }
-
-        .maint-eta {
-            padding: 12px 14px;
-            background: var(--band, #E1E6F0);
-            border-left: 3px solid var(--accent, #E3AE3F);
-            font-size: 13.5px;
-            font-weight: 600;
-            color: var(--ink, #14224B);
-        }
-
-        .maint-actions {
-            display: flex;
-            flex-wrap: wrap;
+        .m56-thanks-tail {
+            width: 92px;
+            background: linear-gradient(90deg, #6A4CF0 0%, #5835E2 100%);
+            border-radius: 999px 0 0 999px;
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding-top: 8px;
-        }
-
-        .maint-btn {
-            min-height: 44px;
-            padding: 0 20px;
-            border: 0;
-            background: var(--ink, #14224B);
-            color: var(--ground, #EFF1F4);
-            font: inherit;
-            font-size: 14px;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 12px;
             font-weight: 600;
-            cursor: pointer;
-            transition: opacity .2s, transform .15s;
         }
 
-        [data-theme="dark"] .maint-btn {
-            background: var(--accent, #E3AE3F);
-            color: #14224B;
+        .m56-art {
+            position: relative;
+            z-index: 2;
+            flex: 1 1 560px;
+            max-width: 780px;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
         }
 
-        .maint-btn:hover {
-            opacity: .92;
+        .m56-art svg {
+            width: 100%;
+            max-width: 760px;
+            height: auto;
+            display: block;
         }
 
-        .maint-btn:active {
-            transform: scale(.98);
+        .m56-wave-bg {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: min(56vw, 820px);
+            z-index: 1;
+            pointer-events: none;
         }
 
-        .maint-note {
-            font-size: 12.5px;
-            color: var(--ink-soft, #4B5775);
+        @media (max-width: 900px) {
+            .m56-wrap {
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 84px 24px 36px;
+            }
+
+            .m56-brand-mark {
+                top: 22px;
+                left: 24px;
+            }
+
+            .m56-left {
+                max-width: 100%;
+                padding-top: 0;
+            }
+
+            .m56-subhead {
+                letter-spacing: 0.2em;
+            }
+
+            .m56-art {
+                width: 100%;
+                max-width: 520px;
+                margin: 8px auto 0;
+            }
+
+            .m56-wave-bg {
+                width: 100%;
+                height: 54vh;
+                top: auto;
+                bottom: 0;
+                opacity: 0.92;
+            }
         }
     </style>
 
@@ -6679,6 +6702,166 @@
                 }
             }
 
+            function buildSceneMarkup(cfg) {
+                const rawTitle = (cfg && cfg.title) ? String(cfg.title).trim() : '';
+                const line1 = rawTitle ? rawTitle.split(/\s+/).slice(0, 1).join(' ') || 'Website' : 'Website';
+                const line2 = rawTitle && rawTitle.split(/\s+/).length > 1
+                    ? rawTitle.split(/\s+/).slice(1).join(' ')
+                    : 'Đang Bảo Trì';
+
+                const message = escapeHtml(
+                    (cfg && cfg.message) ||
+                    'Rất xin lỗi bạn về việc này, Tơ Studio sẽ quay trở lại trong ít phút nữa. Hãy liên hệ với chúng tôi nếu bạn cần bất kỳ sự trợ giúp nào.'
+                );
+                const eta = escapeHtml((cfg && cfg.eta) || '');
+
+                return `
+      <!-- Mảng sóng gradient góc phải -->
+      <svg class="m56-wave-bg" viewBox="0 0 800 900" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="m56Grad" x1="15%" y1="10%" x2="90%" y2="95%">
+            <stop offset="0%" stop-color="#19B5D8"/>
+            <stop offset="48%" stop-color="#3366E6"/>
+            <stop offset="100%" stop-color="#582FD4"/>
+          </linearGradient>
+        </defs>
+        <path d="M800,0 L800,900 L40,900 C70,740 245,675 375,545 C500,420 515,175 800,0 Z" fill="url(#m56Grad)"/>
+      </svg>
+
+      <div class="m56-wrap">
+        <!-- Logo nhỏ góc trên trái -->
+        <div class="m56-brand-mark" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <rect x="4" y="4" width="32" height="32" rx="6" stroke="#E11D2A" stroke-width="4.5"/>
+            <line x1="9" y1="31" x2="31" y2="9" stroke="#E11D2A" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Cột trái -->
+        <div class="m56-left">
+          <h1 class="m56-h1">
+            ${escapeHtml(line1)}
+            <span class="m56-light">${escapeHtml(line2)}</span>
+          </h1>
+          <div class="m56-subhead">SẼ NHANH THÔI</div>
+          <p class="m56-desc">${message}</p>
+          ${eta ? `<div class="m56-eta">Dự kiến hoàn tất: ${eta}</div>` : ''}
+
+          <button type="button" class="m56-thanks-pill" id="m56-recheck-btn" title="Bấm để kiểm tra trạng thái">
+            <span class="m56-thanks-text">Xin Cảm Ơn</span>
+            <span class="m56-thanks-tail">↻</span>
+          </button>
+        </div>
+
+        <!-- Cột phải: Minh họa bảo trì & code -->
+        <div class="m56-art" aria-hidden="true">
+          <svg viewBox="0 0 760 560" fill="none">
+            <!-- Bóng sàn -->
+            <ellipse cx="475" cy="468" rx="235" ry="34" fill="#1A1548" opacity="0.22"/>
+
+            <!-- Cửa sổ code trái trên -->
+            <rect x="135" y="135" width="135" height="92" rx="8" fill="#5D5FEF"/>
+            <rect x="135" y="135" width="135" height="18" rx="8" fill="#7D7FF7"/>
+            <circle cx="147" cy="144" r="3" fill="#FF6B6B"/>
+            <circle cx="157" cy="144" r="3" fill="#FFD166"/>
+            <circle cx="167" cy="144" r="3" fill="#06D6A0"/>
+            <text x="145" y="170" fill="#B8FFF9" font-size="11" font-family="monospace">&lt;/&gt;...</text>
+            <rect x="147" y="180" width="58" height="5" rx="2.5" fill="#A5B4FC"/>
+            <rect x="147" y="191" width="84" height="5" rx="2.5" fill="#818CF8"/>
+            <rect x="147" y="202" width="46" height="5" rx="2.5" fill="#C7D2FE"/>
+
+            <!-- Cửa sổ code phải trên -->
+            <rect x="445" y="65" width="120" height="72" rx="7" fill="#4338CA"/>
+            <rect x="445" y="65" width="120" height="15" rx="7" fill="#6366F1"/>
+            <text x="454" y="92" fill="#67E8F9" font-size="10" font-family="monospace">&lt;/&gt;...</text>
+            <rect x="454" y="102" width="75" height="4.5" rx="2" fill="#A5B4FC"/>
+            <rect x="454" y="112" width="52" height="4.5" rx="2" fill="#818CF8"/>
+
+            <!-- Laptop lớn trung tâm -->
+            <g transform="translate(265, 92)">
+              <!-- Nắp màn hình -->
+              <polygon points="110,18 320,82 320,252 110,188" fill="#2A2F6E" stroke="#7C83FF" stroke-width="3"/>
+              <polygon points="122,34 308,90 308,236 122,180" fill="#1C204F"/>
+              <!-- Nội dung trên màn hình -->
+              <rect x="136" y="54" width="68" height="44" rx="4" transform="skewY(16.5)" fill="#38BDF8" opacity="0.35"/>
+              <rect x="214" y="80" width="76" height="8" rx="3" transform="skewY(16.5)" fill="#FBBF24"/>
+              <rect x="214" y="96" width="58" height="6" rx="3" transform="skewY(16.5)" fill="#93C5FD"/>
+              <rect x="214" y="109" width="68" height="6" rx="3" transform="skewY(16.5)" fill="#A78BFA"/>
+              <rect x="136" y="114" width="150" height="7" rx="3" transform="skewY(16.5)" fill="#34D399"/>
+              <rect x="136" y="128" width="112" height="7" rx="3" transform="skewY(16.5)" fill="#F472B6"/>
+
+              <!-- Bàn phím nghiêng -->
+              <polygon points="110,188 320,252 195,332 -15,264" fill="#4F58A8"/>
+              <polygon points="95,204 282,262 184,320 -2,260" fill="#24295E"/>
+              <!-- Phím bấm -->
+              <line x1="88" y1="214" x2="262" y2="268" stroke="#8C96FF" stroke-width="5" stroke-dasharray="10 6"/>
+              <line x1="68" y1="226" x2="242" y2="280" stroke="#8C96FF" stroke-width="5" stroke-dasharray="10 6"/>
+              <line x1="48" y1="238" x2="222" y2="292" stroke="#8C96FF" stroke-width="5" stroke-dasharray="10 6"/>
+              <line x1="28" y1="250" x2="202" y2="304" stroke="#8C96FF" stroke-width="5" stroke-dasharray="10 6"/>
+            </g>
+
+            <!-- Thanh công cụ dưới laptop -->
+            <rect x="335" y="255" width="145" height="32" rx="16" fill="#23285B" stroke="#6366F1" stroke-width="2"/>
+            <circle cx="358" cy="271" r="7" fill="#FF5F56"/>
+            <circle cx="380" cy="271" r="7" fill="#FFBD2E"/>
+            <circle cx="402" cy="271" r="7" fill="#27C93F"/>
+            <rect x="420" y="267" width="44" height="8" rx="4" fill="#60A5FA"/>
+
+            <!-- Người ngồi trên mép màn hình laptop -->
+            <g transform="translate(492, 68)">
+              <circle cx="28" cy="14" r="9" fill="#FDBA8C"/>
+              <path d="M19,12 Q28,3 38,12 Z" fill="#1E293B"/>
+              <path d="M16,25 L40,25 L44,54 L14,54 Z" fill="#38BDF8"/>
+              <path d="M16,54 L44,54 L58,82 L47,86 L34,64 L22,84 L12,78 Z" fill="#1E293B"/>
+              <!-- Laptop nhỏ trên đùi -->
+              <polygon points="24,46 54,36 62,48 32,58" fill="#E2E8F0"/>
+            </g>
+
+            <!-- Bàn & người ngồi làm việc bên trái -->
+            <rect x="112" y="346" width="160" height="10" rx="3" fill="#F59E0B"/>
+            <line x1="126" y1="356" x2="114" y2="458" stroke="#3B82F6" stroke-width="6"/>
+            <line x1="256" y1="356" x2="268" y2="458" stroke="#3B82F6" stroke-width="6"/>
+            <!-- Màn hình desktop -->
+            <rect x="182" y="276" width="66" height="52" rx="4" fill="#1E293B" stroke="#94A3B8" stroke-width="2.5"/>
+            <rect x="188" y="282" width="54" height="36" rx="2" fill="#38BDF8"/>
+            <rect x="209" y="328" width="12" height="18" fill="#64748B"/>
+            <!-- Ghế & người ngồi -->
+            <path d="M132,375 L154,375 L154,458 M124,404 L162,404" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="164" cy="292" r="9" fill="#FDBA8C"/>
+            <path d="M155,290 Q164,280 174,289 Z" fill="#1E293B"/>
+            <path d="M152,304 L176,304 L174,348 L148,348 Z" fill="#EF4444"/>
+            <path d="M148,348 L174,348 L194,376 L182,382 L164,358 L142,396 L132,390 Z" fill="#1D4ED8"/>
+
+            <!-- Nhân vật đứng giữa -->
+            <g transform="translate(348, 282)">
+              <circle cx="22" cy="12" r="9" fill="#FDBA8C"/>
+              <path d="M13,10 Q22,1 32,10 Z" fill="#1E293B"/>
+              <path d="M10,24 L34,24 L36,78 L8,78 Z" fill="#FACC15"/>
+              <path d="M10,78 L21,78 L18,176 L7,176 Z" fill="#1E3A8A"/>
+              <path d="M23,78 L34,78 L36,176 L25,176 Z" fill="#1E3A8A"/>
+            </g>
+
+            <!-- Nhân vật đứng bên phải -->
+            <g transform="translate(598, 268)">
+              <circle cx="22" cy="12" r="9" fill="#FDBA8C"/>
+              <path d="M13,10 Q22,1 32,10 Z" fill="#1E293B"/>
+              <path d="M10,24 L34,24 L37,86 L7,86 Z" fill="#A855F7"/>
+              <path d="M10,86 L21,86 L18,190 L7,190 Z" fill="#1E293B"/>
+              <path d="M23,86 L34,86 L36,190 L25,190 Z" fill="#1E293B"/>
+            </g>
+
+            <!-- Chậu cây trang trí phía dưới -->
+            <g transform="translate(514, 386)">
+              <path d="M10,36 L42,36 L37,72 L15,72 Z" fill="#F8FAFC"/>
+              <path d="M26,36 C12,20 8,4 22,-4 C28,8 28,22 26,36 Z" fill="#EF4444"/>
+              <path d="M26,36 C34,14 48,6 54,16 C44,24 35,30 26,36 Z" fill="#06B6D4"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    `;
+            }
+
             function renderSimulatedMaintenance(cfg) {
                 let overlay = document.getElementById('mock-maint-overlay');
                 if (!cfg || !cfg.enabled) {
@@ -6694,27 +6877,9 @@
                     document.body.appendChild(overlay);
                 }
 
-                const title = escapeHtml(cfg.title || 'Website đang bảo trì');
-                const message = escapeHtml(cfg.message || 'Tơ Studio đang nâng cấp hệ thống và sẽ sớm hoạt động trở lại.');
-                const eta = escapeHtml(cfg.eta || '');
+                overlay.innerHTML = buildSceneMarkup(cfg);
 
-                overlay.innerHTML = `
-      <div class="maint-card">
-        <div class="maint-top">
-          <div class="maint-logo">Tơ<span>Studio</span></div>
-          <div class="maint-badge"><span class="maint-dot"></span>Đang bảo trì</div>
-        </div>
-        <h2 class="maint-title">${title}</h2>
-        <p class="maint-desc">${message}</p>
-        ${eta ? `<div class="maint-eta">Dự kiến hoạt động lại: ${eta}</div>` : ''}
-        <div class="maint-actions">
-          <button type="button" class="maint-btn" id="maint-recheck-btn">Kiểm tra lại ngay</button>
-          <span class="maint-note">Tự động đồng bộ trạng thái</span>
-        </div>
-      </div>
-    `;
-
-                document.getElementById('maint-recheck-btn')?.addEventListener('click', () => {
+                document.getElementById('m56-recheck-btn')?.addEventListener('click', () => {
                     syncFromMockServer();
                 });
             }
