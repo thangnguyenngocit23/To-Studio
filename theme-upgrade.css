@@ -2275,3 +2275,25 @@ a.logo img {
         max-width: 130px !important;
     }
 }
+
+@media (min-width: 901px) {
+    .sticky-tabs {
+        top: 76px !important;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+    }
+
+    .ts-ticket {
+        flex-direction: column;
+    }
+
+    .ts-ticket-left {
+        width: 100%;
+        border-right: 0;
+        border-bottom: 2px dashed var(--line);
+        padding: 10px 12px;
+    }
+}
