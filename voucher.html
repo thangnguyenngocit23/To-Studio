@@ -4933,7 +4933,7 @@
             switchAuthTab('login');
         });
 
-        // ── 7. Social Sign-in Controller ──
+        // ── 7. Social Sign-in Controller (Đồng bộ với voucher_12.html) ──
         document.querySelectorAll('#u402-social-root .u402-b').forEach(btn => {
             btn.addEventListener('click', () => {
                 const provider = btn.dataset.n || 'Social';
@@ -4945,13 +4945,17 @@
                         id: 'USR-' + provider.toUpperCase() + '-' + Date.now(),
                         name: `Khách ${provider}`,
                         email, pass: 'SocialAuth2026', phone: '', gender: '', dob: '', address: '', avatar: '',
+                        status: 'Hoạt động',
                         createdAt: new Date().toISOString()
                     };
                     users.push(user);
                     localStorage.setItem('to_studio_users', JSON.stringify(users));
                 }
+                failedLoginAttempts = 0;
+                localStorage.setItem('to_studio_login_fails', '0');
+                localStorage.removeItem('to_studio_login_lockout');
                 setCurrentUser(user);
-                closeAuthModal();
+                closeAuthModal(false);
                 showToast(`✓ Đã đăng nhập nhanh qua ${provider}`);
             });
         });
