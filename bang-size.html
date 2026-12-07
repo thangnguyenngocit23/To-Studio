@@ -5944,6 +5944,390 @@
             });
         })();
     </script>
+    <style>
+        #mock-maint-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            overflow-y: auto;
+            background: #F2F5FA;
+            color: #2F3241;
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            animation: maintFadeIn .25s ease;
+        }
+
+        @keyframes maintFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .maint-wave {
+            position: fixed;
+            top: -6%;
+            right: -12%;
+            width: min(58vw, 820px);
+            height: 114vh;
+            background: linear-gradient(155deg, #05B5D8 0%, #2C86D4 48%, #5B46C7 100%);
+            border-radius: 46% 0 0 54% / 55% 0 0 45%;
+            transform: rotate(-16deg) translateX(8%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .maint-brand {
+            position: fixed;
+            top: 28px;
+            left: 6vw;
+            z-index: 3;
+            height: 58px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            backdrop-filter: none;
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .maint-brand img {
+            height: 100%;
+            width: auto;
+            max-width: 240px;
+            object-fit: contain;
+            display: block;
+            mix-blend-mode: multiply;
+        }
+
+        @media (max-width: 900px) {
+            .maint-brand {
+                top: 18px;
+                left: 20px;
+                height: 48px;
+            }
+
+            .maint-brand img {
+                max-width: 190px;
+            }
+        }
+
+        .maint-page {
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(320px, 1.05fr) minmax(360px, 1.15fr);
+            align-items: center;
+            padding: 40px 6vw;
+            gap: 32px;
+            z-index: 1;
+        }
+
+        .maint-content {
+            position: relative;
+            z-index: 2;
+            max-width: 480px;
+            padding-top: 24px;
+        }
+
+        .maint-title {
+            font-size: clamp(38px, 4.6vw, 60px);
+            line-height: 1.14;
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            color: #2F3241;
+        }
+
+        .maint-title span {
+            display: block;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        .maint-sub {
+            margin-top: 30px;
+            font-size: clamp(16px, 1.5vw, 22px);
+            font-weight: 400;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #9AA0AE;
+        }
+
+        .maint-desc {
+            margin-top: 14px;
+            font-size: 14.5px;
+            line-height: 1.72;
+            color: #6F7585;
+            max-width: 430px;
+        }
+
+        .maint-eta {
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #6455D8;
+        }
+
+        .maint-cta-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 34px;
+        }
+
+        .maint-cta-tail {
+            position: absolute;
+            left: 56px;
+            right: -52px;
+            height: 52px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #7464E8 0%, #6455D8 100%);
+            z-index: 0;
+            transition: transform 0.28s ease;
+        }
+
+        .maint-btn {
+            position: relative;
+            z-index: 1;
+            border: 0;
+            background: #FFFFFF;
+            color: #2F3241;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 15px 34px;
+            border-radius: 999px;
+            box-shadow: 0 10px 24px rgba(55, 58, 92, 0.12);
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .maint-cta-wrap:hover .maint-btn {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(55, 58, 92, 0.18);
+        }
+
+        .maint-cta-wrap:hover .maint-cta-tail {
+            transform: translateX(6px);
+        }
+
+        .maint-art {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 680px;
+            justify-self: center;
+        }
+
+        .maint-art svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 24px 40px rgba(25, 32, 72, 0.16));
+        }
+
+        @media (max-width: 900px) {
+            .maint-page {
+                grid-template-columns: 1fr;
+                padding: 96px 24px 48px;
+                text-align: center;
+            }
+
+            .maint-brand {
+                top: 20px;
+                left: 24px;
+            }
+
+            .maint-content {
+                margin: 0 auto;
+                padding-top: 0;
+            }
+
+            .maint-sub {
+                letter-spacing: 0.16em;
+            }
+
+            .maint-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .maint-cta-wrap {
+                margin-top: 26px;
+            }
+
+            .maint-wave {
+                top: auto;
+                bottom: -24%;
+                left: -20%;
+                right: -20%;
+                width: 140%;
+                height: 58vh;
+                border-radius: 50% 50% 0 0;
+                transform: none;
+            }
+
+            .maint-art {
+                max-width: 460px;
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            const SERVER_KEY = 'to_studio_mock_server_maintenance';
+            const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('to_studio_sync') : null;
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            async function fetchMockMaintenance() {
+                await new Promise(resolve => setTimeout(resolve, 100));
+                try {
+                    return JSON.parse(localStorage.getItem(SERVER_KEY) || 'null');
+                } catch {
+                    return null;
+                }
+            }
+
+            function renderSimulatedMaintenance(cfg) {
+                let overlay = document.getElementById('mock-maint-overlay');
+                if (!cfg || !cfg.enabled) {
+                    if (overlay) overlay.remove();
+                    return;
+                }
+
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.id = 'mock-maint-overlay';
+                    overlay.setAttribute('role', 'dialog');
+                    overlay.setAttribute('aria-modal', 'true');
+                    document.body.appendChild(overlay);
+                }
+
+                const titleParts = String(cfg.title || 'Website Đang Bảo Trì').trim().split(/\s+/);
+                const firstWord = escapeHtml(titleParts.shift() || 'Website');
+                const restTitle = escapeHtml(titleParts.join(' ') || 'Đang Bảo Trì');
+                const message = escapeHtml(cfg.message || 'Rất xin lỗi bạn về việc này, Tơ Studio sẽ quay trở lại trong ít phút nữa. Hãy liên hệ với chúng tôi qua kênh hỗ trợ nếu bạn cần bất kỳ sự trợ giúp nào.');
+                const eta = escapeHtml(cfg.eta || '');
+
+                overlay.innerHTML = `
+                    <div class="maint-wave" aria-hidden="true"></div>
+                    <a class="maint-brand" href="#top" aria-label="Tơ Studio">
+                     <img src="images/logo-to-studio.jpg" alt="Tơ Studio — Lụa · Đũi · Linen">
+                    </a>
+                    <main class="maint-page">
+                        <section class="maint-content">
+                            <h1 class="maint-title">${firstWord}<span>${restTitle}</span></h1>
+                            <p class="maint-sub">Sẽ nhanh thôi</p>
+                            <p class="maint-desc">${message}</p>
+                            ${eta ? `<p class="maint-eta">Dự kiến mở lại: ${eta}</p>` : ''}
+                            <div class="maint-cta-wrap">
+                                <span class="maint-cta-tail" aria-hidden="true"></span>
+                                <button type="button" class="maint-btn" id="maint-thanks-btn">Xin Cảm Ơn</button>
+                            </div>
+                        </section>
+                        <div class="maint-art" aria-hidden="true">
+                            <svg viewBox="0 0 640 480" fill="none">
+                                <ellipse cx="360" cy="420" rx="220" ry="22" fill="#1A1845" opacity="0.22"/>
+                                <polygon points="235,285 455,155 575,235 355,375" fill="#7D93B8"/>
+                                <polygon points="235,285 355,375 355,388 235,298" fill="#5A6E91"/>
+                                <polygon points="355,375 575,235 575,248 355,388" fill="#465778"/>
+                                <polygon points="435,70 578,162 578,295 435,205" fill="#232B5E"/>
+                                <polygon points="446,88 566,165 566,275 446,198" fill="#2E3A8C"/>
+                                <rect x="460" y="108" width="44" height="7" rx="3" fill="#4CD4FF"/>
+                                <rect x="460" y="122" width="28" height="6" rx="3" fill="#8B7BFF"/>
+                                <rect x="460" y="135" width="54" height="6" rx="3" fill="#FFD166"/>
+                                <rect x="460" y="162" width="76" height="8" rx="4" fill="#64DFDF"/>
+                                <rect x="460" y="178" width="60" height="8" rx="4" fill="#A78BFA"/>
+                                <rect x="460" y="194" width="84" height="8" rx="4" fill="#FFD166"/>
+                                <g fill="#2B3766">
+                                    <polygon points="285,282 310,267 326,278 301,293"/>
+                                    <polygon points="316,263 341,248 357,259 332,274"/>
+                                    <polygon points="347,244 372,229 388,240 363,255"/>
+                                    <polygon points="378,225 403,210 419,221 394,236"/>
+                                    <polygon points="312,300 337,285 353,296 328,311"/>
+                                    <polygon points="343,281 368,266 384,277 359,292"/>
+                                    <polygon points="374,262 399,247 415,258 390,273"/>
+                                </g>
+                                <polygon points="365,332 418,298 448,318 395,352" fill="#9BB0D4"/>
+                                <rect x="242" y="182" width="112" height="86" rx="8" fill="#2A3474"/>
+                                <circle cx="256" cy="194" r="3.5" fill="#FF6B6B"/>
+                                <circle cx="268" cy="194" r="3.5" fill="#FFD166"/>
+                                <circle cx="280" cy="194" r="3.5" fill="#4ECDC4"/>
+                                <rect x="254" y="208" width="48" height="6" rx="3" fill="#64DFDF"/>
+                                <rect x="254" y="220" width="74" height="6" rx="3" fill="#A78BFA"/>
+                                <rect x="254" y="232" width="58" height="6" rx="3" fill="#FFD166"/>
+                                <rect x="254" y="244" width="82" height="6" rx="3" fill="#6C8AE4"/>
+                                <rect x="448" y="26" width="84" height="54" rx="7" fill="#374396"/>
+                                <rect x="92" y="328" width="132" height="8" rx="3" fill="#F4B942"/>
+                                <rect x="108" y="336" width="6" height="82" fill="#475569"/>
+                                <rect x="202" y="336" width="6" height="82" fill="#475569"/>
+                                <rect x="132" y="274" width="76" height="50" rx="5" fill="#2A3474"/>
+                                <rect x="138" y="280" width="64" height="36" rx="3" fill="#4895EF"/>
+                                <circle cx="136" cy="272" r="9" fill="#F5CBA7"/>
+                                <path d="M124 285 L146 285 L150 322 L120 322 Z" fill="#E63946"/>
+                                <path d="M122 322 H152 L166 356 H148 L138 336 H122 Z" fill="#232B5E"/>
+                                <circle cx="514" cy="48" r="9" fill="#F5CBA7"/>
+                                <path d="M504 59 L526 59 L524 94 L502 94 Z" fill="#FFFFFF"/>
+                                <path d="M503 94 L478 118 L466 146" stroke="#232B5E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M512 94 L518 126 L536 142" stroke="#1D244D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="322" cy="248" r="9" fill="#F5CBA7"/>
+                                <path d="M308 260 L336 260 L340 315 L306 315 Z" fill="#F6C945"/>
+                                <path d="M308 315 L302 414 M336 315 L344 414" stroke="#232B5E" stroke-width="8" stroke-linecap="round"/>
+                                <circle cx="542" cy="248" r="9" fill="#F5CBA7"/>
+                                <path d="M528 260 L556 260 L558 315 L526 315 Z" fill="#8B5CF6"/>
+                                <path d="M530 315 L526 414 M554 315 L560 414" stroke="#232B5E" stroke-width="8" stroke-linecap="round"/>
+                                <path d="M466 378 L498 378 L492 418 L472 418 Z" fill="#E2E8F0"/>
+                                <path d="M480 378 C468 358 462 342 470 328 C478 342 482 358 480 378 Z" fill="#2EC4B6"/>
+                                <path d="M484 378 C492 354 504 342 514 338 C508 354 498 368 484 378 Z" fill="#FF595E"/>
+                            </svg>
+                        </div>
+                    </main>
+                `;
+
+                document.getElementById('maint-thanks-btn')?.addEventListener('click', () => {
+                    syncFromMockServer();
+                });
+            }
+
+            async function syncFromMockServer() {
+                const data = await fetchMockMaintenance();
+                renderSimulatedMaintenance(data);
+            }
+
+            if (ch) {
+                ch.addEventListener('message', (e) => {
+                    if (e.data && e.data.type === 'maintenance_changed') {
+                        renderSimulatedMaintenance(e.data.payload);
+                    }
+                });
+            }
+
+            window.addEventListener('storage', (e) => {
+                if (e.key === SERVER_KEY && e.newValue) {
+                    renderSimulatedMaintenance(JSON.parse(e.newValue));
+                }
+            });
+
+            syncFromMockServer();
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) syncFromMockServer();
+            });
+        })();
+    </script>
 </body>
 
 </html>
