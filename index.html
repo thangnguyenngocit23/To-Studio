@@ -6469,18 +6469,44 @@
         }
 
         .maint-brand {
-            position: fixed;
-            top: 32px;
-            left: 6vw;
-            z-index: 3;
-            width: 44px;
-            height: 44px;
-            border: 3px solid #E5484D;
-            border-radius: 10px;
-            display: grid;
-            place-items: center;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(6px);
+            position: fixed !important;
+            top: 28px !important;
+            left: 6vw !important;
+            z-index: 3 !important;
+            height: 58px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            box-shadow: none !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-decoration: none !important;
+        }
+
+        .maint-brand img {
+            height: 100% !important;
+            width: auto !important;
+            max-width: 240px !important;
+            object-fit: contain !important;
+            display: block !important;
+            background: transparent !important;
+            mix-blend-mode: multiply !important;
+        }
+
+        @media (max-width: 900px) {
+            .maint-brand {
+                top: 18px;
+                left: 20px;
+                height: 48px;
+            }
+
+            .maint-brand img {
+                max-width: 190px;
+            }
         }
 
         .maint-page {
@@ -6690,12 +6716,9 @@
 
                 overlay.innerHTML = `
                     <div class="maint-wave" aria-hidden="true"></div>
-                    <div class="maint-brand" aria-hidden="true">
-                        <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
-                            <rect x="4" y="4" width="20" height="20" rx="5" stroke="#E5484D" stroke-width="2.4"/>
-                            <path d="M9 19L19 9" stroke="#E5484D" stroke-width="2.4" stroke-linecap="round"/>
-                        </svg>
-                    </div>
+                    <a class="maint-brand" href="#top" aria-label="Tơ Studio">
+                     <img src="images/logo-to-studio.jpg" alt="Tơ Studio — Lụa · Đũi · Linen">
+                    </a>
                     <main class="maint-page">
                         <section class="maint-content">
                             <h1 class="maint-title">${firstWord}<span>${restTitle}</span></h1>
