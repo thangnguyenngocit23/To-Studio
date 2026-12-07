@@ -593,6 +593,20 @@
                 padding: 20px;
             }
         }
+
+        .sidebar .site-logo-img {
+            display: inline-flex;
+            align-items: center;
+            max-width: 140px;
+        }
+
+        .sidebar .site-logo-img img {
+            display: block;
+            width: auto;
+            height: 36px;
+            max-width: 140px;
+            object-fit: contain;
+        }
     </style>
 </head>
 
@@ -718,11 +732,13 @@
     </div>
 
     <aside class="sidebar">
-        <a class="brand" href="../index.html">
-            <span class="logo">Tơ<span>Studio</span></span>
+        <div class="brand" aria-label="Tơ Studio">
+            <span class="logo site-logo-img">
+                <img src="../images/logo-to-studio.jpg" alt="Tơ Studio"
+                    onerror="this.parentElement.outerHTML='<span class=\'logo\'>Tơ<span>Studio</span></span>';">
+            </span>
             <span class="admin-pill">Admin</span>
-        </a>
-
+        </div>
         <nav class="side-nav" aria-label="Quản trị">
             <button class="side-btn active" data-view="dashboard" type="button">Tổng quan</button>
             <button class="side-btn" data-view="products" type="button">Sản phẩm</button>
