@@ -4282,7 +4282,16 @@
             <a class="back-link" href="index.html">← Quay lại Trang chủ</a>
         </div>
     </section>
-
+    <!-- Chèn ngay trước <section class="section" id="danh-sach-san-pham"> -->
+    <section class="section" id="product-detail-view" style="display:none; padding-top:36px; padding-bottom:24px;">
+        <div class="wrap">
+            <button type="button" id="pd-back-btn" class="tab" style="margin-bottom:24px;">← Quay lại danh sách sản
+                phẩm</button>
+            <div id="pd-container"
+                style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:36px; background:var(--surface); border:1.5px solid var(--line); padding:28px;">
+            </div>
+        </div>
+    </section>
     <section class="section" id="danh-sach-san-pham">
         <div class="wrap">
             <div class="collection-head">
@@ -4815,11 +4824,150 @@
             if (!matEl) return;
             window.location.href = 'chat-lieu.html#' + matEl.dataset.materialSlug;
         });
+        const detailSectionEl = document.getElementById('product-detail-view');
+        const pdContainerEl = document.getElementById('pd-container');
+        const pdBackBtnEl = document.getElementById('pd-back-btn');
+        let activeDetailProduct = null;
+        let detailSize = 'M';
+        let detailQty = 1;
 
+        function renderInlineDetailContent() {
+            if (!activeDetailProduct || !pdContainerEl) return;
+            const p = activeDetailProduct;
+            const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['S', 'M', 'L', 'XL'];
+            if (!sizes.includes(detailSize)) detailSize = sizes.includes('M') ? 'M' : sizes[0];
+            const mat = MATERIALS_INFO[p.material] || { desc: '', care: '', detail: '' };
+            const matSlug = MAT_SLUG[p.material] || 'lua-to-tam';
+
+            pdContainerEl.innerHTML = `
+                <div class="pd-main-img-wrap" style="background:${p.bg}">
+                    ${p.isNew ? '<span class="badge">Mới</span>' : ''}
+                    ${p.img ? `<img src="${p.img}" alt="${p.name}">` : renderVisual(p)}
+                </div>
+                <div>
+                    <p class="eyebrow">${CAT_LABEL[p.cat] || p.cat} · ${p.material}</p>
+                    <h2 class="pd-title">${p.name}</h2>
+                    <div class="pd-price-box">
+                        <span class="pd-price-val">${p.price}</span>
+                        <span class="badge" style="position:static;">Đợt may giới hạn</span>
+                    </div>
+                    <p class="modal-desc" style="margin-bottom:18px;">${p.desc || ''}</p>
+
+                    <div class="pd-row">
+                        <span class="pd-label">Chọn size</span>
+                        <div>
+                            <div class="pd-sizes">
+                                ${sizes.map(sz => `
+                                    <button type="button" class="size-btn pd-sz-btn" data-pd-size="${sz}" aria-pressed="${sz === detailSize}">${sz}</button>
+                                `).join('')}
+                            </div>
+                            <a href="bang-size.html" style="display:inline-block; margin-top:8px; font-size:13px; font-weight:600; text-underline-offset:3px;">Xem bảng size →</a>
+                        </div>
+                    </div>
+
+                    <div class="pd-row">
+                        <span class="pd-label">Số lượng</span>
+                        <div class="pd-qty">
+                            <button type="button" id="pd-qty-dec" aria-label="Giảm số lượng">−</button>
+                            <input type="text" id="pd-qty-val" value="${detailQty}" aria-label="Số lượng">
+                            <button type="button" id="pd-qty-inc" aria-label="Tăng số lượng">+</button>
+                        </div>
+                    </div>
+
+                    <div class="pd-actions">
+                        <button type="button" class="add-btn" id="pd-add-cart" style="padding:0 20px;">Thêm vào giỏ (Size ${detailSize})</button>
+                        <button type="button" class="pd-btn-buy" id="pd-buy-now">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="pd-extra">
+                    <h3>Chi tiết sản phẩm</h3>
+                    <div class="pd-spec-grid">
+                        <span class="pd-label">Danh mục</span>
+                        <span>${CAT_LABEL[p.cat] || p.cat}</span>
+                        <span class="pd-label">Chất liệu</span>
+                        <span><a href="chat-lieu.html#${matSlug}" style="font-weight:600; text-underline-offset:3px;">${p.material}</a></span>
+                        <span class="pd-label">Đặc tính</span>
+                        <span>${mat.desc} ${mat.detail}</span>
+                        <span class="pd-label">Bảo quản</span>
+                        <span>${mat.care}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openInlineProductDetail(productId) {
+            const p = PRODUCTS.find(x => x.id === productId);
+            if (!p || !detailSectionEl) return;
+            activeDetailProduct = p;
+            const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['S', 'M', 'L', 'XL'];
+            detailSize = sizes.includes('M') ? 'M' : sizes[0];
+            detailQty = 1;
+
+            renderInlineDetailContent();
+            gridEl.style.display = 'none';
+            paginationEl.style.display = 'none';
+            detailSectionEl.style.display = 'block';
+            detailSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeInlineProductDetail() {
+            if (!detailSectionEl) return;
+            detailSectionEl.style.display = 'none';
+            gridEl.style.display = '';
+            paginationEl.style.display = '';
+            activeDetailProduct = null;
+        }
+
+        pdBackBtnEl?.addEventListener('click', closeInlineProductDetail);
+
+        pdContainerEl?.addEventListener('click', e => {
+            if (!activeDetailProduct) return;
+            const szBtn = e.target.closest('[data-pd-size]');
+            if (szBtn) {
+                detailSize = szBtn.dataset.pdSize;
+                renderInlineDetailContent();
+                return;
+            }
+            if (e.target.closest('#pd-qty-dec')) {
+                detailQty = Math.max(1, detailQty - 1);
+                const inp = document.getElementById('pd-qty-val');
+                if (inp) inp.value = detailQty;
+                return;
+            }
+            if (e.target.closest('#pd-qty-inc')) {
+                detailQty += 1;
+                const inp = document.getElementById('pd-qty-val');
+                if (inp) inp.value = detailQty;
+                return;
+            }
+            if (e.target.closest('#pd-add-cart')) {
+                if (!requireRegisteredMember()) return;
+                const inp = document.getElementById('pd-qty-val');
+                const countToAdd = Math.max(1, parseInt(inp?.value || detailQty, 10) || 1);
+                const key = `${activeDetailProduct.id}::${detailSize}`;
+                cart[key] = (cart[key] || 0) + countToAdd;
+                saveCart();
+                renderProducts();
+                renderCount();
+                showToast(`✓ Đã thêm ${countToAdd} × ${activeDetailProduct.name} (Size ${detailSize})`);
+                return;
+            }
+            if (e.target.closest('#pd-buy-now')) {
+                if (!requireRegisteredMember('thanh toán đơn hàng')) return;
+                const inp = document.getElementById('pd-qty-val');
+                const countToAdd = Math.max(1, parseInt(inp?.value || detailQty, 10) || 1);
+                const key = `${activeDetailProduct.id}::${detailSize}`;
+                cart[key] = (cart[key] || 0) + countToAdd;
+                saveCart();
+                renderCount();
+                document.getElementById('checkout-btn')?.click();
+            }
+        });
         gridEl.addEventListener('click', e => {
             const btn = e.target.closest('.add-btn[data-id]');
             if (btn) {
-                if (!requireRegisteredMember()) return; // <-- Thêm dòng này cho giống Web_Test_7.html
+                if (!requireRegisteredMember()) return;
                 const id = btn.dataset.id;
                 const key = `${id}::M`;
                 cart[key] = (cart[key] || 0) + 1;
@@ -4832,9 +4980,222 @@
             }
             if (e.target.closest('[data-material-slug]')) return;
             const card = e.target.closest('[data-product-id]');
-            if (card) openProductModal(card.dataset.productId);
+            if (card) {
+                window.location.href = `chi-tiet-san-pham.html?id=${encodeURIComponent(card.dataset.productId)}`;
+            }
         });
+        function openInlineProductDetail(productId) {
+            const p = PRODUCTS.find(x => x.id === productId);
+            const container = document.getElementById('pd-container');
+            if (!p || !detailSectionEl || !container) return;
 
+            const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['S', 'M', 'L', 'XL'];
+            let selectedSize = sizes.includes('M') ? 'M' : sizes[0];
+            let qty = 1;
+            let activeFilter = 'Tất Cả';
+            const mat = MATERIALS_INFO[p.material] || { desc: '', care: '', detail: '' };
+            const matSlug = MAT_SLUG[p.material] || 'lua-to-tam';
+            const thumbs = p.img ? [p.img, p.img, p.img, p.img] : [];
+            const filters = ['Tất Cả', '5 Sao (0)', '4 Sao (0)', '3 Sao (0)', '2 Sao (0)', '1 Sao (0)', 'Có Bình Luận (0)', 'Có Hình Ảnh / Video (0)'];
+
+            function renderDetail() {
+                container.innerHTML = `
+            <div class="sh-wrap">
+                <div class="sh-top">
+                    <div>
+                        <div class="sh-main-img" style="background:${p.bg}">
+                            ${p.isNew ? '<span class="badge">Mới</span>' : ''}
+                            ${p.img ? `<img id="sh-main-photo" src="${thumbs[0]}" alt="${p.name}">` : renderVisual(p)}
+                        </div>
+                        ${thumbs.length ? `
+                            <div class="sh-thumbs">
+                                ${thumbs.map((src, idx) => `
+                                    <button type="button" class="sh-thumb" data-sh-thumb="${src}" aria-pressed="${idx === 0}">
+                                        <img src="${src}" alt="${p.name} ${idx + 1}">
+                                    </button>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        <div class="sh-share">
+                            <span>Chia sẻ:</span>
+                            <button type="button" class="size-btn" id="sh-copy-link">Sao chép link</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="sh-title">${p.name}</h2>
+                        <div class="sh-sub">
+                            <span><strong>0.0</strong> ★★★★★</span>
+                            <span>Còn hàng</span>
+                        </div>
+
+                        <div class="sh-price-box">
+                            <span class="sh-price">${p.price}</span>
+                            <span class="badge" style="position:static;">Tơ Studio Official</span>
+                        </div>
+
+                        <div class="sh-row">
+                            <span class="sh-label">Vận Chuyển</span>
+                            <span>Giao hàng toàn quốc · Đóng gói cẩn thận</span>
+                        </div>
+
+                        <div class="sh-row">
+                            <span class="sh-label">Phân Loại / Size</span>
+                            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                                ${sizes.map(sz => `
+                                    <button type="button" class="size-btn" data-sh-size="${sz}" aria-pressed="${sz === selectedSize}">${sz}</button>
+                                `).join('')}
+                                <a href="bang-size.html" style="margin-left:6px;font-size:13px;font-weight:600;text-underline-offset:3px;">Bảng size →</a>
+                            </div>
+                        </div>
+
+                        <div class="sh-row">
+                            <span class="sh-label">Số Lượng</span>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <div class="sh-qty">
+                                    <button type="button" id="sh-dec" aria-label="Giảm số lượng">−</button>
+                                    <input type="text" id="sh-qty-inp" value="${qty}" aria-label="Số lượng">
+                                    <button type="button" id="sh-inc" aria-label="Tăng số lượng">+</button>
+                                </div>
+                                <span class="sh-label">CÒN HÀNG</span>
+                            </div>
+                        </div>
+
+                        <div class="sh-actions">
+                            <button type="button" class="sh-btn-cart" id="sh-add-cart">Thêm Vào Giỏ Hàng</button>
+                            <button type="button" class="sh-btn-buy" id="sh-buy-now">Mua Ngay</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sh-card sh-shop">
+                    <div class="sh-shop-left">
+                        <div class="sh-avatar">TƠ</div>
+                        <div>
+                            <strong>Tơ Studio Official</strong>
+                            <div class="sh-label" style="font-size:13px;margin-top:2px;">Xưởng dệt &amp; thiết kế thủ công</div>
+                            <div style="display:flex;gap:8px;margin-top:8px;">
+                                <a href="ve-chung-toi.html" class="size-btn" style="text-decoration:none;">Về Studio</a>
+                                <button type="button" class="size-btn" id="sh-view-all">Xem Shop</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sh-shop-stats">
+                        <div><span class="sh-label">Danh mục:</span> <strong>${CAT_LABEL[p.cat] || p.cat}</strong></div>
+                        <div><span class="sh-label">Chất liệu:</span> <strong>${p.material}</strong></div>
+                        <div><span class="sh-label">Sản phẩm:</span> <strong>${PRODUCTS.length}</strong></div>
+                    </div>
+                </div>
+
+                <div class="sh-card">
+                    <h3>CHI TIẾT SẢN PHẨM</h3>
+                    <div class="sh-spec-row">
+                        <span class="sh-label">Danh Mục</span>
+                        <span>${CAT_LABEL[p.cat] || p.cat}</span>
+                        <span class="sh-label">Chất Liệu</span>
+                        <span><a href="chat-lieu.html#${matSlug}" style="font-weight:600;text-underline-offset:3px;">${p.material}</a></span>
+                        <span class="sh-label">Kho</span>
+                        <span>CÒN HÀNG</span>
+                        <span class="sh-label">Bảo Quản</span>
+                        <span>${mat.care}</span>
+                    </div>
+
+                    <h3 style="margin-top:24px;">MÔ TẢ SẢN PHẨM</h3>
+                    <p style="margin-top:10px;line-height:1.7;">${p.desc || ''}</p>
+                    <p style="margin-top:8px;line-height:1.7;color:var(--ink-soft);">${mat.desc} ${mat.detail}</p>
+                </div>
+
+                <div class="sh-card">
+                    <h3>ĐÁNH GIÁ SẢN PHẨM</h3>
+                    <div class="sh-rating-box">
+                        <div>
+                            <div class="sh-rating-score">0 trên 5</div>
+                            <div style="color:var(--accent);font-size:16px;margin-top:4px;">☆☆☆☆☆</div>
+                        </div>
+                        <div class="sh-rating-filters">
+                            ${filters.map(f => `
+                                <button type="button" class="size-btn" data-sh-filter="${f}" aria-pressed="${f === activeFilter}">${f}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="sh-rating-empty">Chưa có đánh giá cho ${p.name}.</div>
+                </div>
+            </div>
+        `;
+
+                container.querySelectorAll('[data-sh-thumb]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        container.querySelectorAll('[data-sh-thumb]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+                        btn.setAttribute('aria-pressed', 'true');
+                        const mainImg = document.getElementById('sh-main-photo');
+                        if (mainImg) mainImg.src = btn.dataset.shThumb;
+                    });
+                });
+
+                container.querySelectorAll('[data-sh-size]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectedSize = btn.dataset.shSize;
+                        renderDetail();
+                    });
+                });
+
+                document.getElementById('sh-dec')?.addEventListener('click', () => {
+                    qty = Math.max(1, qty - 1);
+                    const inp = document.getElementById('sh-qty-inp');
+                    if (inp) inp.value = qty;
+                });
+
+                document.getElementById('sh-inc')?.addEventListener('click', () => {
+                    qty += 1;
+                    const inp = document.getElementById('sh-qty-inp');
+                    if (inp) inp.value = qty;
+                });
+
+                document.getElementById('sh-add-cart')?.addEventListener('click', () => {
+                    if (!requireRegisteredMember()) return;
+                    const count = Math.max(1, parseInt(document.getElementById('sh-qty-inp')?.value || qty, 10) || 1);
+                    const key = `${p.id}::${selectedSize}`;
+                    cart[key] = (cart[key] || 0) + count;
+                    saveCart();
+                    renderProducts();
+                    renderCount();
+                    showToast(`✓ Đã thêm ${count} × ${p.name} (Size ${selectedSize})`);
+                });
+
+                document.getElementById('sh-buy-now')?.addEventListener('click', () => {
+                    if (!requireRegisteredMember('thanh toán đơn hàng')) return;
+                    const count = Math.max(1, parseInt(document.getElementById('sh-qty-inp')?.value || qty, 10) || 1);
+                    const key = `${p.id}::${selectedSize}`;
+                    cart[key] = (cart[key] || 0) + count;
+                    saveCart();
+                    renderCount();
+                    document.getElementById('checkout-btn')?.click();
+                });
+
+                document.getElementById('sh-copy-link')?.addEventListener('click', () => {
+                    const url = `${location.origin}${location.pathname}?id=${encodeURIComponent(p.id)}`;
+                    navigator.clipboard?.writeText(url).catch(() => { });
+                    showToast('✓ Đã sao chép liên kết sản phẩm');
+                });
+
+                document.getElementById('sh-view-all')?.addEventListener('click', () => {
+                    closeInlineProductDetail();
+                });
+
+                container.querySelectorAll('[data-sh-filter]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeFilter = btn.dataset.shFilter;
+                        renderDetail();
+                    });
+                });
+            }
+
+            renderDetail();
+            gridEl.style.display = 'none';
+            paginationEl.style.display = 'none';
+            detailSectionEl.style.display = 'block';
+            detailSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         cartItemsEl.addEventListener('click', e => {
             const btn = e.target.closest('[data-action]');
             if (!btn) return;
@@ -5029,6 +5390,275 @@
         html[data-theme="light"] body .section .wrap .collection-head .sort-select option {
             background-color: #FFFFFF !important;
             color: #14224B !important;
+        }
+
+        #product-detail-view .sh-wrap {
+            display: grid;
+            gap: 20px;
+        }
+
+        #product-detail-view .sh-top {
+            display: grid;
+            grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+            gap: 28px;
+            background: var(--band);
+            border: 1px solid var(--line);
+            padding: 20px;
+            align-items: start;
+        }
+
+        #product-detail-view .sh-main-img {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: var(--ground);
+            border: 1px solid var(--line);
+        }
+
+        #product-detail-view .sh-main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #product-detail-view .sh-thumbs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        #product-detail-view .sh-thumb {
+            aspect-ratio: 1 / 1;
+            padding: 0;
+            border: 1.5px solid var(--line);
+            background: var(--ground);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        #product-detail-view .sh-thumb[aria-pressed="true"] {
+            border-color: var(--accent);
+        }
+
+        #product-detail-view .sh-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #product-detail-view .sh-share {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        #product-detail-view .sh-title {
+            font-family: var(--display);
+            font-size: clamp(20px, 2.4vw, 26px);
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        #product-detail-view .sh-sub {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        #product-detail-view .sh-price-box {
+            background: var(--ground);
+            border-left: 4px solid var(--accent);
+            padding: 14px 18px;
+            margin: 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #product-detail-view .sh-price {
+            font-family: var(--display);
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        #product-detail-view .sh-row {
+            display: grid;
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        #product-detail-view .sh-label {
+            color: var(--ink-soft);
+        }
+
+        #product-detail-view .sh-qty {
+            display: inline-flex;
+            align-items: center;
+            border: 1.5px solid var(--line);
+            background: var(--ground);
+        }
+
+        #product-detail-view .sh-qty button,
+        #product-detail-view .sh-qty input {
+            height: 34px;
+            border: 0;
+            background: transparent;
+            color: var(--ink);
+            font: inherit;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        #product-detail-view .sh-qty button {
+            width: 32px;
+            cursor: pointer;
+        }
+
+        #product-detail-view .sh-qty input {
+            width: 46px;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+        }
+
+        #product-detail-view .sh-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        #product-detail-view .sh-btn-cart {
+            min-height: 44px;
+            padding: 0 20px;
+            border: 1.5px solid var(--accent);
+            background: var(--ground);
+            color: var(--ink);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #product-detail-view .sh-btn-buy {
+            min-height: 44px;
+            padding: 0 24px;
+            border: 0;
+            background: var(--accent);
+            color: #14224B;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #product-detail-view .sh-card {
+            background: var(--band);
+            border: 1px solid var(--line);
+            padding: 20px;
+        }
+
+        #product-detail-view .sh-shop {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #product-detail-view .sh-shop-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        #product-detail-view .sh-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--ground);
+            border: 1px solid var(--line);
+            display: grid;
+            place-items: center;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        #product-detail-view .sh-shop-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(110px, 1fr));
+            gap: 10px 24px;
+            font-size: 13px;
+        }
+
+        #product-detail-view .sh-spec-row {
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr);
+            gap: 10px 18px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        #product-detail-view .sh-rating-box {
+            display: grid;
+            grid-template-columns: 160px minmax(0, 1fr);
+            gap: 16px;
+            align-items: center;
+            background: var(--ground);
+            border: 1px solid var(--line);
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        #product-detail-view .sh-rating-score {
+            font-family: var(--display);
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        #product-detail-view .sh-rating-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        #product-detail-view .sh-rating-empty {
+            text-align: center;
+            padding: 32px 16px;
+            color: var(--ink-soft);
+            font-size: 14px;
+        }
+
+        @media (max-width: 820px) {
+
+            #product-detail-view .sh-top,
+            #product-detail-view .sh-rating-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 540px) {
+
+            #product-detail-view .sh-row,
+            #product-detail-view .sh-spec-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
         }
     </style>
     <script>
@@ -6237,6 +6867,147 @@
                 font-size: 13px;
                 font-weight: 600;
                 cursor: pointer;
+            }
+        }
+
+        /* Giao diện chi tiết nhúng trong trang sản phẩm */
+        #product-detail-view .pd-pdp-box {
+            display: grid;
+            grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        #product-detail-view .pd-main-img-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: var(--band);
+            border: 1px solid var(--line);
+        }
+
+        #product-detail-view .pd-main-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #product-detail-view .pd-title {
+            font-family: var(--display);
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-top: 6px;
+        }
+
+        #product-detail-view .pd-price-box {
+            background: var(--band);
+            border-left: 4px solid var(--accent);
+            padding: 14px 18px;
+            margin: 16px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #product-detail-view .pd-price-val {
+            font-family: var(--display);
+            font-size: 26px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #product-detail-view .pd-row {
+            display: grid;
+            grid-template-columns: 110px minmax(0, 1fr);
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        #product-detail-view .pd-label {
+            color: var(--ink-soft);
+            font-size: 14px;
+        }
+
+        #product-detail-view .pd-sizes,
+        #product-detail-view .pd-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #product-detail-view .pd-qty {
+            display: inline-flex;
+            align-items: center;
+            border: 1.5px solid var(--line);
+            background: var(--ground);
+        }
+
+        #product-detail-view .pd-qty button,
+        #product-detail-view .pd-qty input {
+            height: 36px;
+            border: 0;
+            background: transparent;
+            color: var(--ink);
+            font: inherit;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        #product-detail-view .pd-qty button {
+            width: 34px;
+            cursor: pointer;
+        }
+
+        #product-detail-view .pd-qty input {
+            width: 46px;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+        }
+
+        #product-detail-view .pd-btn-buy {
+            min-height: 44px;
+            padding: 0 22px;
+            border: 0;
+            background: var(--accent);
+            color: #14224B;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #product-detail-view .pd-extra {
+            grid-column: 1 / -1;
+            border-top: 1px solid var(--line);
+            padding-top: 24px;
+            display: grid;
+            gap: 16px;
+        }
+
+        #product-detail-view .pd-spec-grid {
+            display: grid;
+            grid-template-columns: 140px minmax(0, 1fr);
+            gap: 10px 18px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 820px) {
+            #product-detail-view .pd-pdp-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 540px) {
+
+            #product-detail-view .pd-row,
+            #product-detail-view .pd-spec-grid {
+                grid-template-columns: 1fr;
+                gap: 6px;
             }
         }
     </style>
